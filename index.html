@@ -54,6 +54,14 @@ main,dialog{background:var(--paper);border:3px solid #f0d6a2;border-radius:38px;
 h2{font-size:22px;gap:8px;line-height:1.25}
 .sample h2{color:#357fba}
 .task h2{color:#d67523}
+.taskHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:5px}
+#writeNow{min-height:44px;padding:4px 21px;border-radius:24px;border:2px solid #e9992e;color:#713809;background:linear-gradient(#ffdf7f,#ffbc4f);box-shadow:inset 0 2px #fff0ac,0 3px #d78229;font-size:21px;gap:6px}
+#writeNow svg{width:1.32em;height:1.32em}
+.writingModel{text-align:left;background:#eaf5ff;color:#256ba3;border-radius:12px;padding:8px 12px;margin:12px 0;line-height:1.45}
+@media(max-width:720px){
+  #writeNow{font-size:17px;min-height:38px;padding:3px 16px}
+  .writingModel{font-size:16px}
+}
 h2>svg{width:30px;height:30px}
 .listen{width:37px;height:37px;border-radius:50%;margin-left:5px;background:#e1f2ff}
 .task .listen{background:#ffedcf}
@@ -235,6 +243,12 @@ dialog:has(.days) h2{margin-bottom:13px}
 .days [aria-pressed=true]{background:#ffdc81;color:#674320;box-shadow:0 2px 0 #daa447}
 .writeHelp{display:flex;align-items:center;text-align:left;gap:16px}
 .writeHelp .picture{width:30%;flex:none}
+@media(max-height:620px){
+  dialog:has(#mine){padding-block:16px;max-height:94svh}
+  dialog:has(#mine) h2{margin-bottom:10px}
+  #mine{min-height:88px;margin-top:10px;padding:9px}
+  #content:has(#mine) .actions{margin-top:12px}
+}
 .line.paired{flex-wrap:wrap;row-gap:6px}
 .phrase{display:inline-flex;gap:inherit;align-items:center}
 .phrase>.punct{align-self:center;transform:translateY(.32em)}
@@ -445,7 +459,10 @@ dialog:has(.days) h2{margin-bottom:13px}
         <div class="line" id="example"></div>
       </div>
       <div class="task">
-        <h2><svg><use href="#pencil"/></svg>仿一仿<button class="listen" id="hear" aria-label="朗读仿写句子"><svg><use href="#sound"/></svg></button></h2>
+        <div class="taskHeading">
+          <h2><svg><use href="#pencil"/></svg>仿一仿<button class="listen" id="hear" aria-label="朗读仿写句子"><svg><use href="#sound"/></svg></button></h2>
+          <button id="writeNow" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#pencil"/></svg>自己写</button>
+        </div>
         <div class="line" id="answer"></div>
       </div>
     </div>
@@ -838,6 +855,7 @@ function next(){
 function write(){
   stopSpeech();
   openPanel(advanced?'自己仿写':day()>=26?'我来写两句':'自己写一句','<div class="writeHelp"><div class="'+sheet(index)+'" style="'+art(index)+'" role="img" aria-label="'+level().alt+'"></div><p>'+level().idea+'</p></div>'+
+   '<p class="writingModel">'+level().model.replaceAll('|','')+'</p>'+
    '<textarea id="mine" aria-label="写下你自己的句子" placeholder="先说一说，再写下来吧。" maxlength="180"></textarea>'+
    '<p class="note" id="writingTip">读一读，看看句子通不通顺，记得加标点。</p>'+
    '<div class="actions">'+action('读给我听','readMine')+action('存入句子本','save',true)+'</div>');
@@ -852,15 +870,15 @@ function write(){
     }
     writings[index]=text;store();stopSpeech();
     openPanel('写进句子本啦！','<p class="result" style="overflow-wrap:anywhere"></p><p class="note">'+(local?'已保存在这个浏览器里。':'浏览器没有开启存储，只能在这次游戏中查看。')+'和家人一起读一读吧。</p>'+
-      '<div class="actions">'+action('再改一改','write')+action(nextLabel()+icon('arrow'),'next',true)+'</div>');
+      '<div class="actions">'+action('再改一改','write')+action(solved?nextLabel()+icon('arrow'):'返回本题','next',true)+'</div>');
     $('.result').textContent=text;
-    $('#write').onclick=write;$('#next').onclick=next;
+    $('#write').onclick=write;$('#next').onclick=solved?next:()=>modal.close();
   };
 }
 function notebook(){
   stopSpeech();
   const pages=levels.map((q,i)=>writings[i]?'<div class="entry"><button data-note="'+i+'">'+label(i)+icon('sound')+'</button><p></p></div>':'').join('');
-  openPanel('我的句子本', (pages||'<p class="prompt">答对后点“自己写”，把你的第一句话存到这里吧！</p>')+'<div class="actions">'+action('返回选关','back',true)+'</div>');
+  openPanel('我的句子本', (pages||'<p class="prompt">点主页面“仿一仿”旁的“自己写”，把你的第一句话存到这里吧！</p>')+'<div class="actions">'+action('返回选关','back',true)+'</div>');
   content.querySelectorAll('[data-note]').forEach(button=>{
     const text=writings[button.dataset.note];
     button.nextElementSibling.textContent=text;
@@ -897,6 +915,7 @@ $('#hear').onclick=()=>speak(picked.includes(null)?(level().clue||level().patter
 $('#choices').onclick=e=>{const b=e.target.closest('[data-id]');if(b) chooseWord(+b.dataset.id)};
 $('#answer').onclick=e=>{const b=e.target.closest('[data-slot]');if(b) editSlot(+b.dataset.slot)};
 $('#again').onclick=()=>loadLevel(index,true);
+$('#writeNow').onclick=write;
 $('#help').onclick=hint;
 $('#verify').onclick=verify;
 document.addEventListener('keydown',e=>{
