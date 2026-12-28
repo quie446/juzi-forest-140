@@ -55,11 +55,13 @@ h2{font-size:22px;gap:8px;line-height:1.25}
 .sample h2{color:#357fba}
 .task h2{color:#d67523}
 .taskHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:5px}
-#writeNow{min-height:44px;padding:4px 21px;border-radius:24px;border:2px solid #e9992e;color:#713809;background:linear-gradient(#ffdf7f,#ffbc4f);box-shadow:inset 0 2px #fff0ac,0 3px #d78229;font-size:21px;gap:6px}
-#writeNow svg{width:1.32em;height:1.32em}
+.taskHeading>button{min-height:44px;padding:4px 21px;border-radius:24px;border:2px solid;font-size:21px;gap:6px}
+.taskHeading>button svg{width:1.32em;height:1.32em}
+#writeNow{border-color:#e9992e;color:#713809;background:linear-gradient(#ffdf7f,#ffbc4f);box-shadow:inset 0 2px #fff0ac,0 3px #d78229}
+#openNotebook{border-color:#5aa7df;color:#164f83;background:linear-gradient(#c5efff,#8bd5ff);box-shadow:inset 0 2px #ebfaff,0 3px #408ac3}
 .writingModel{text-align:left;background:#eaf5ff;color:#256ba3;border-radius:12px;padding:8px 12px;margin:12px 0;line-height:1.45}
 @media(max-width:720px){
-  #writeNow{font-size:17px;min-height:38px;padding:3px 16px}
+  .taskHeading>button{font-size:17px;min-height:38px;padding:3px 16px}
   .writingModel{font-size:16px}
 }
 h2>svg{width:30px;height:30px}
@@ -125,6 +127,12 @@ textarea{display:block;width:100%;resize:vertical;min-height:115px;border:2px so
 .note{font-size:15px;color:#846243}
 .entry{text-align:left;border-top:2px dashed #e7d9b8;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .entry button{color:#377f58;margin-bottom:4px}
+.bookModes{display:flex;gap:8px;margin-bottom:12px}
+.bookModes button{flex:1;font-size:16px;padding:9px 2px;color:#336690;background:#e3f3ff;border-radius:14px}
+.bookModes [aria-pressed=true]{background:#2b74af;color:white}
+#pages{max-height:44vh;max-height:44svh;overflow:auto;overscroll-behavior:contain}
+#pages .entry button{padding:4px 0;font-size:16px}
+#pages+.note{margin-top:10px}
 @keyframes pop{0%{transform:scale(.87)}68%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media(max-width:980px){.lesson{gap:5%}.game{width:95vw}.line{min-height:2.1em}.choice{font-size:clamp(23px,3vw,30px)}.status{gap:18px}#track{margin-right:0}}
 @media(max-width:720px){
@@ -455,7 +463,10 @@ dialog:has(.days) h2{margin-bottom:13px}
     <div class="photo"><div class="picture" id="scene" role="img"></div></div>
     <div class="sentences">
       <div class="sample">
-        <h2><svg><use href="#book"/></svg>读一读<button class="listen" id="read" aria-label="朗读例句"><svg><use href="#sound"/></svg></button></h2>
+        <div class="taskHeading">
+          <h2><svg><use href="#book"/></svg>读一读<button class="listen" id="read" aria-label="朗读例句"><svg><use href="#sound"/></svg></button></h2>
+          <button id="openNotebook" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>句子本</button>
+        </div>
         <div class="line" id="example"></div>
       </div>
       <div class="task">
@@ -507,13 +518,14 @@ function weekStart(w){
   return ds.find(d=>completed(d)<perDay && (completed(d)>0 || drafts[resume(d)])) ??
     ds.find(d=>completed(d)<perDay) ?? ds[0];
 }
-function readSave(){
-  const current=JSON.parse(localStorage.getItem(storageKey));
+const saveKeys={advanced:'sentenceForest.advanced.v1',basic:'sentenceForest.v2'};
+function readSave(mode){
+  const current=JSON.parse(localStorage.getItem(saveKeys[mode]));
   if(current) return current;
-  if(advanced)return {};
+  if(mode==='advanced')return {};
   const old=JSON.parse(localStorage.getItem('sentenceForest.v1'));
   if(!old) return {};
-  const convert = n=>levels.findIndex(q=>q.legacy===Number(n));
+  const convert = n=>banks.basic.levels.findIndex(q=>q.legacy===Number(n));
   const writings={};
   for(const [n,text] of Object.entries(old.writings||{})){
     if(convert(n)>=0) writings[convert(n)]=text;
@@ -524,9 +536,9 @@ function activate(mode){
   advanced=mode==='advanced';
   ({levels,days}=banks[mode]);
   weekNames=advanced?['细节扩句','句式变换','复句仿写','故事接龙']:['基础句型','把话说细','巧用句式','看图写话'];
-  storageKey=advanced?'sentenceForest.advanced.v1':'sentenceForest.v2';
+  storageKey=saveKeys[mode];
   saved={};
-  try{ saved=readSave();localStorage.setItem('sentenceForest.mode',mode) }catch{local=false}
+  try{ saved=readSave(mode);localStorage.setItem('sentenceForest.mode',mode) }catch{local=false}
   medals=new Set((Array.isArray(saved.medals)?saved.medals:[]).filter(i=>Number.isInteger(i)&&levels[i]));
   writings=saved.writings||{};
   drafts=saved.drafts||{};
@@ -837,7 +849,7 @@ function summary(){
     '<p class="prompt">'+(all?'你完成了全部 560 道题！':'本周 '+total+' / 140 题，四周共 '+medals.size+' / 560 题。休息一下吧！')+'</p>'+
     '<div class="actions">'+action('选关','back')+action(all?'我的句子本':'去第 '+(another+1)+' 天','continue',true)+'</div>');
   $('#back').onclick=()=>map(d);
-  $('#continue').onclick=all?notebook:()=>go(resume(another));
+  $('#continue').onclick=all?()=>notebook():()=>go(resume(another));
 }
 function go(i){
   modal.close();loadLevel(i);
@@ -875,16 +887,38 @@ function write(){
     $('#write').onclick=write;$('#next').onclick=solved?next:()=>modal.close();
   };
 }
-function notebook(){
+function notebook(mapDay){
   stopSpeech();
-  const pages=levels.map((q,i)=>writings[i]?'<div class="entry"><button data-note="'+i+'">'+label(i)+icon('sound')+'</button><p></p></div>':'').join('');
-  openPanel('我的句子本', (pages||'<p class="prompt">点主页面“仿一仿”旁的“自己写”，把你的第一句话存到这里吧！</p>')+'<div class="actions">'+action('返回选关','back',true)+'</div>');
-  content.querySelectorAll('[data-note]').forEach(button=>{
-    const text=writings[button.dataset.note];
-    button.nextElementSibling.textContent=text;
-    button.onclick=()=>speak(text,true);
-  });
-  $('#back').onclick=()=>map();
+  const current=advanced?'advanced':'basic', other=advanced?'basic':'advanced';
+  const books={[current]:writings,[other]:{}};
+  try{books[other]=readSave(other).writings||{}}catch{}
+  const names={basic:'基础',advanced:'进阶'};
+  const entries={};
+  const tabs=Object.keys(names).map(mode=>{
+    entries[mode]=banks[mode].levels.map((_,i)=>i).filter(i=>books[mode][i]);
+    return '<button data-book="'+mode+'">'+names[mode]+' · '+entries[mode].length+' 条</button>';
+  }).join('');
+  const fromMap=Number.isInteger(mapDay);
+  openPanel('我的句子本','<div class="bookModes">'+tabs+'</div><div id="pages"></div>'+
+    '<p class="note">这里只显示当前浏览器里保存的句子。</p>'+
+    '<div class="actions">'+action(fromMap?'返回选关':'返回本题','back',true)+'</div>');
+  const buttons=content.querySelectorAll('[data-book]');
+  function showBook(mode){
+    stopSpeech();
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.book===mode)));
+    const pages=$('#pages');
+    pages.innerHTML=entries[mode].map(i=>'<div class="entry"><button data-note="'+i+'">第'+(weekOf(dayOf(i))+1)+'周 · '+label(i)+icon('sound')+'</button><p></p></div>').join('')||
+      '<p class="prompt">'+names[mode]+'版还没有句子。点“仿一仿”旁的“自己写”，写好后存入句子本吧！</p>';
+    pages.scrollTop=0;
+    pages.querySelectorAll('[data-note]').forEach(button=>{
+      const text=books[mode][button.dataset.note];
+      button.nextElementSibling.textContent=text;
+      button.onclick=()=>speak(text,true);
+    });
+  }
+  buttons.forEach(b=>b.onclick=()=>showBook(b.dataset.book));
+  showBook(!entries[current].length&&entries[other].length?other:current);
+  $('#back').onclick=fromMap?()=>map(mapDay):()=>{stopSpeech();modal.close()};
 }
 function map(d=day()){
   stopSpeech();
@@ -902,7 +936,7 @@ function map(d=day()){
   content.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>map(weekStart(+b.dataset.week)));
   content.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>map(+b.dataset.day));
   content.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
-  $('#notes').onclick=notebook;
+  $('#notes').onclick=()=>notebook(d);
   $('#resume').onclick=()=>go(resume(d));
 }
 $('#choose').onclick=$('#level').onclick=()=>map();
@@ -916,6 +950,7 @@ $('#choices').onclick=e=>{const b=e.target.closest('[data-id]');if(b) chooseWord
 $('#answer').onclick=e=>{const b=e.target.closest('[data-slot]');if(b) editSlot(+b.dataset.slot)};
 $('#again').onclick=()=>loadLevel(index,true);
 $('#writeNow').onclick=write;
+$('#openNotebook').onclick=()=>notebook();
 $('#help').onclick=hint;
 $('#verify').onclick=verify;
 document.addEventListener('keydown',e=>{
