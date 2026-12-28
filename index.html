@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a5e6f7">
+<title>句子小森林 · 一年级看图仿写 · 一周挑战</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#523c2c;--green:#388554;--muted:#876d51;--paper:#fffdf2;--blue:#3387c8;--orange:#e98427;--rim:#eed6a3;--space:clamp(22px,4.4vw,54px);--unit:clamp(0px,calc((100svh - 696px)*.075),14px)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;position:relative;background:#c2e783;color:var(--ink);font-family:"Yuanti SC","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;background:url(forest.webp) center center/100% 100% no-repeat;z-index:-1}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:inline-flex;justify-content:center;align-items:center;gap:.35em;transition:transform .14s,filter .14s}
+button:focus-visible,textarea:focus-visible{outline:3px solid #4592bd;outline-offset:4px}
+button:disabled{cursor:default}
+@media (hover:hover){button:enabled:hover{transform:translateY(-2px);filter:brightness(1.035)}}
+button:enabled:active{transform:translateY(2px) scale(.98)}
+svg{display:block;width:1.25em;height:1.25em;flex-shrink:0}
+.sprites{position:absolute;width:0;height:0}
+h1,h2,p{margin:0}
+.game{width:min(920px,94vw);margin:auto;padding:12px 0 calc(26px + var(--unit)*1.4);user-select:none}
+header,.tools,.pill,.status,#level,h2,.actions,.line,.word,.sentences,.play,.lesson,#track,#message,.choice,.slot{display:flex;align-items:center}
+header{justify-content:space-between;height:calc(88px + var(--unit)*2);margin-bottom:calc(10px + var(--unit));position:relative}
+h1{position:absolute;left:50%;transform:translateX(-50%);width:min(370px,43%);filter:drop-shadow(0 4px 0 #38716247)}
+h1 svg{width:100%;height:auto}
+.pill{border-radius:50px;height:52px;padding:0 20px;gap:9px;background:#fffdee;border:2px solid #ffefc6;box-shadow:0 4px 0 #debb81,0 7px 12px #68521b26;font-size:21px}
+.pill svg{width:30px;height:30px}
+.tools{gap:16px}
+#score{min-width:90px;padding:0 17px 0 12px;font-size:24px;justify-content:center;color:#774f25}
+#score svg{width:32px;height:32px}
+.round{width:52px;padding:0;color:var(--green)}
+main,dialog{background:var(--paper);border:3px solid #f0d6a2;border-radius:38px;box-shadow:inset 0 0 0 4px #fffef7,0 7px 0 #d8ae70,0 16px 24px #59411930}
+.status{padding:calc(20px + var(--unit)*.5) var(--space) 0;gap:24px}
+#level{font-size:21px;color:#fffef4;white-space:nowrap;background:#58a863;border-radius:24px;padding:8px 18px 8px 14px;gap:6px;line-height:1.25}
+#number{font-size:18px;color:#7e6545;white-space:nowrap;font-variant-numeric:tabular-nums}
+#track{gap:5px;flex:1}
+#track i{height:13px;border-radius:12px;flex:1;background:#f0e9d6;box-shadow:inset 0 2px 2px #ab945a15}
+#track .here{background:#8dcf5a}
+#track .done{background:#53b177}
+#track .done.here{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #95d072}
+#pinyin{font-size:19px;gap:10px;color:#705841;min-height:42px}
+#pinyin i{background:#d5ccb9;border-radius:30px;width:54px;height:30px;box-shadow:inset 0 2px 4px #4e481f26;padding:3px;transition:background .2s}
+#pinyin i:before{content:"";display:block;background:#fffef8;width:24px;height:24px;border-radius:50%;box-shadow:0 2px 4px #5e652e50;transition:transform .2s}
+#pinyin[aria-checked=true] i{background:#69bc6a}
+#pinyin[aria-checked=true] i:before{transform:translateX(24px)}
+.lesson{padding:calc(23px + var(--unit)) var(--space) calc(19px + var(--unit));gap:6.2%}
+.photo{width:33%;background:white;flex-shrink:0;padding:9px;border-radius:19px;box-shadow:0 3px 9px #8f60292e,0 1px 2px #80582822;transform:rotate(-3.5deg);position:relative;margin-left:3px}
+.picture.sheet0{background-image:url(week0.webp)}
+.picture.sheet1{background-image:url(week1.webp)}
+.picture{aspect-ratio:1;border-radius:12px;background-image:url(cards.webp);background-size:var(--size,305%) var(--size,305%);background-position:var(--x) var(--y)}
+.photo:after{content:"";position:absolute;top:-10px;left:31%;width:38%;height:30px;transform:rotate(-5deg);background-color:#ffdf85de;background-image:linear-gradient(90deg,#ffffff43 50%,transparent 50%),linear-gradient(#ffffff43 50%,transparent 50%);background-size:17px 17px;clip-path:polygon(0 0,100% 0,98% 13%,100% 25%,98% 38%,100% 50%,98% 63%,100% 75%,98% 88%,100% 100%,0 100%,2% 87%,0 75%,2% 63%,0 50%,2% 38%,0 25%,2% 13%)}
+.sentences{flex:1;min-width:0;flex-direction:column;align-items:stretch}
+.sample{padding-bottom:calc(12px + var(--unit)*.45);border-bottom:2px dashed #eadfc8;margin-bottom:calc(14px + var(--unit)*.45)}
+h2{font-size:22px;gap:8px;line-height:1.25}
+.sample h2{color:#357fba}
+.task h2{color:#d67523}
+h2>svg{width:30px;height:30px}
+.listen{width:37px;height:37px;border-radius:50%;margin-left:5px;background:#e1f2ff}
+.task .listen{background:#ffedcf}
+.listen svg{width:23px;height:23px}
+.line{margin:8px 0 0;min-height:73px;white-space:nowrap;font-size:clamp(25px,3.65vw,36px);line-height:1.2;gap:.1em}
+.line>*{flex-shrink:0}
+.word{display:inline-flex;align-items:flex-end;position:relative;justify-content:center}
+.glyph{display:inline-flex;flex-direction:column;align-items:center;min-width:1.19em;padding:0 .04em}
+.py{font:500 .48em/1.25 "Avenir Next","Trebuchet MS",Arial,sans-serif;letter-spacing:.01em;color:#826b55;margin-bottom:.17em}
+.no-py .py{display:none}
+.punct{display:inline-block;width:.55em;align-self:flex-end}
+.line>.punct{align-self:center;transform:translateY(.32em)}
+.no-py .line>.punct{transform:none}
+.blue,.blue .py{color:var(--blue)}
+.orange,.orange .py{color:var(--orange)}
+.slot{background:#ecf7ff;border-radius:14px;min-width:2.85em;justify-content:center;height:2.15em;border:2.5px dashed #77b6e7;margin:0 .06em;padding:0 .16em}
+.slot.orange{background:#fff3dc;border-color:#f2b364}
+.slot.empty:after{content:"?";font:700 .85em/1 "Avenir Next",Arial,sans-serif;opacity:.65}
+.slot.filled{border-style:solid;animation:pop .23s ease-out}
+.slot.target{box-shadow:0 0 0 4px #83c84b46}
+.slot.bad{border-color:#e97959;background:#ffefe4}
+.line.long{font-size:clamp(20px,2.83vw,28px);gap:.04em}
+.line.longest{font-size:clamp(18px,2.44vw,24px);gap:.03em}
+.play{flex-direction:column;padding:0 var(--space) calc(24px + var(--unit)*.65)}
+#message{font-size:19px;line-height:1.45;min-height:38px;color:var(--muted);gap:18px;justify-content:center;width:100%;text-align:center}
+#message:before,#message:after{content:"";height:2px;flex:1;background:repeating-linear-gradient(90deg,#ebdec2 0 7px,transparent 7px 13px)}
+#message.notice{color:#b96120}
+#message.good{color:#358354}
+#choices{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.55vw,23px);margin:calc(9px + var(--unit)*.45) 0 calc(25px + var(--unit)*.55)}
+.choice,.light,.primary{justify-content:center;border-radius:18px}
+.choice{background:linear-gradient(#fff,#fffaf0);border:2px solid #ecd2a1;box-shadow:0 4px 0 #e7c797,0 7px 7px #76512012;font-size:30px;line-height:1.2;height:calc(80px + var(--unit)*.75)}
+.choice .py{font-size:.53em}
+.choice:not(:disabled):hover{border-color:#e3b36f;box-shadow:0 5px 0 #ddb676,0 7px 7px #76512012}
+.choice.used{background:#f4efdf;border-color:#ede4cb;box-shadow:inset 0 2px 4px #85662b13}
+.choice.used .word{opacity:.38}
+.actions{justify-content:center;gap:clamp(20px,3vw,42px);width:100%}
+.light{font-size:21px;min-width:132px;height:54px;background:#fff6de;color:#81582e;border:2px solid #f1dcad;box-shadow:0 3px 0 #e6c894;border-radius:40px}
+.light svg{width:26px;height:26px}
+#help svg{width:31px;height:31px}
+.primary{color:white;background:linear-gradient(#79c957,#54ae49);border:2px solid #52a043;box-shadow:0 5px 0 #398543,inset 0 2px 0 #adE785,0 8px 9px #52722724;text-shadow:0 2px #49883f99;min-width:262px;height:60px;border-radius:40px;font-size:25px;gap:10px;letter-spacing:.04em}
+.primary svg{width:26px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#453626ed;color:white;padding:12px 22px;border-radius:22px;font-size:16px;max-width:95vw;width:max-content;z-index:5}
+dialog{padding:30px 34px 33px;color:var(--ink);width:min(520px,92vw);max-height:89svh;text-align:center;overscroll-behavior:contain}
+dialog[open]{animation:pop .22s ease-out}
+dialog::backdrop{background:#234f3c66;backdrop-filter:blur(4px)}
+dialog h2{justify-content:center;color:#368753;font-size:28px;margin-bottom:18px}
+#closeBtn{position:absolute;right:12px;top:12px;padding:9px;color:var(--muted);background:#f7edd5;border-radius:50%}
+#content{line-height:1.6;font-size:18px}
+#content .primary{font-size:21px;height:52px;min-width:170px;padding:0 24px}
+#content .light{font-size:19px;height:50px;padding:0 18px}
+#content .actions{margin-top:24px;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 14px}
+.grid button{position:relative;flex-direction:column;background:white;padding:3px;border:2px solid #ebd5ac;border-radius:16px;box-shadow:0 3px 0 #e7c797;gap:3px;font-size:16px}
+.grid .current{border-color:#65b452;box-shadow:0 3px 0 #579a49}
+.grid .picture{width:100%;aspect-ratio:1}
+.grid svg{position:absolute;top:-4px;right:-1px;width:26px;height:26px;filter:drop-shadow(0 1px 1px #c0814a)}
+.reward{width:78px;height:78px;margin:0 auto 12px;animation:pop .5s}
+.result{font-size:25px;margin:8px 0 16px;color:#684122}
+.prompt{background:#f6efd9;border-radius:18px;padding:15px;line-height:1.6}
+textarea{display:block;width:100%;resize:vertical;min-height:115px;border:2px solid #d9bc83;border-radius:16px;background:white;padding:14px;margin:15px 0 4px;line-height:1.6;font-size:22px}
+.note{font-size:15px;color:#846243}
+.entry{text-align:left;border-top:2px dashed #e7d9b8;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry button{color:#377f58;margin-bottom:4px}
+@keyframes pop{0%{transform:scale(.87)}68%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:980px){.lesson{gap:5%}.game{width:95vw}.line{min-height:2.1em}.choice{font-size:clamp(23px,3vw,30px)}.status{gap:18px}#track{margin-right:0}}
+@media(max-width:720px){
+  :root{--space:4vw;--unit:clamp(0px,calc((100svh - 700px)*.045),10px)}
+  body:before{background-size:auto 100%}
+  .game{width:min(94vw,520px);padding:8px 0 20px}
+  header{height:clamp(52px,14vw,72px);margin-bottom:10px}
+  .pill{height:37px;padding:0 10px;gap:4px;font-size:16px;box-shadow:0 3px 0 #debb81}
+  .pill svg,#score svg{width:22px;height:22px}
+  #score{min-width:0;padding:0 8px 0 5px;font-size:16px}
+  h1{width:47%;left:47%}
+  .tools{gap:7px}.round{width:37px;padding:0}
+  main,dialog{border-width:2px;border-radius:25px}
+  .status{gap:9px 12px;flex-wrap:wrap;padding-top:12px}
+  #level{font-size:15px;gap:3px;padding:6px 10px}
+  #number{font-size:14px;margin-left:auto}#track{order:4;flex-basis:100%;gap:3px}#track i{height:8px}#track .done.here{box-shadow:0 0 0 1px var(--paper),0 0 0 2px #95d072}
+  #pinyin{font-size:15px;gap:5px;min-height:33px}
+  #pinyin i{height:23px;width:40px}#pinyin i:before{height:17px;width:17px}#pinyin[aria-checked=true] i:before{transform:translateX(17px)}
+  .lesson{padding:calc(15px + var(--unit)) var(--space) 5px;flex-direction:column;gap:8px}
+  .photo{width:clamp(116px,calc(100svh - 592px),171px);padding:5px;border-radius:14px;transform:rotate(-3deg)}
+  .photo:after{height:18px;top:-7px;background-size:11px 11px}
+  .sentences{width:100%}
+  .sample{padding-bottom:7px;margin-bottom:7px}
+  .line{justify-content:safe center;margin-top:3px;font-size:min(6.3vw,30px);min-height:2.19em}
+  .line.long{font-size:min(5.65vw,28px)}.line.longest{font-size:min(4.8vw,24px)}
+  .slot{border-radius:10px;border-width:2px}
+  h2{font-size:17px;gap:5px}
+  h2>svg{width:22px;height:22px}
+  .listen{width:30px;height:30px}.listen svg{width:19px;height:19px}
+  .play{padding-bottom:19px}
+  #choices{grid-template-columns:repeat(2,1fr);gap:12px;margin:6px 0 20px}
+  .choice{font-size:22px;height:calc(54px + var(--unit)*.75);border-radius:13px;box-shadow:0 3px 0 #e7c797}
+  #message{font-size:15px;gap:7px;min-height:30px}
+  .actions{gap:3vw}
+  .light{min-width:0;width:24%;height:41px;font-size:16px;gap:3px}
+  .light svg,#help svg{width:20px;height:20px}
+  .primary{height:46px;font-size:18px;min-width:0;width:45%;gap:5px}
+  .primary svg{width:20px}
+  dialog{padding:23px 15px}dialog h2{font-size:23px}
+  #content{font-size:16px}
+  #content .actions{gap:9px}
+  #content .primary,#content .light{padding:0 12px;font-size:17px;min-width:max-content;height:45px;width:auto}
+  .result{font-size:20px}
+  .grid{gap:8px 6px}.grid button{padding:2px;font-size:13px}
+}
+@media(max-width:375px){
+  .pill{font-size:14px;padding:0 6px}
+  .round{padding:0;width:33px;height:33px}
+  #score{font-size:14px;padding:0 4px}.tools{gap:4px}
+  h1{width:44%;left:46%}
+  .actions{gap:2vw}.light{font-size:14px}.primary{font-size:16px}
+  .status{gap:7px}
+}
+@media(min-width:721px) and (max-height:730px){
+  .game{padding-top:6px;padding-bottom:17px}
+  header{height:78px;margin-bottom:7px}h1{width:295px}
+  .status{padding-top:15px}.lesson{padding-top:16px;padding-bottom:12px}
+  .photo{width:31%;margin:0 1%}
+  .line{margin-top:4px;min-height:2em}.sample{margin-bottom:11px;padding-bottom:10px}
+  #choices{margin:7px 0 21px}.choice{height:74px}.play{padding-bottom:21px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:721px) and (min-height:731px) and (max-height:820px){
+  :root{--unit:clamp(0px,calc((100svh - 731px)*.067),6px)}
+  .game{padding-top:6px;padding-bottom:18px}
+  .lesson{padding-top:calc(20px + var(--unit));padding-bottom:calc(11px + var(--unit))}
+  .status{padding-top:17px}
+  .line{min-height:2em;margin-top:5px}
+  .play{padding-bottom:22px}
+  #choices{margin-bottom:23px}
+}
+
+dialog #toast{bottom:7px;font-size:14px}
+dialog:has(.days){width:min(570px,95vw);padding:22px 28px 25px;max-height:94svh}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days button{border-radius:13px;background:#f6edd4;flex-direction:column;gap:0;font-size:16px;padding:7px 0;color:#745436}
+.days small{font-size:13px;font-weight:600}
+.days [aria-pressed=true]{background:#408c56;color:#fff}
+.dayTitle,.dayTitle span{display:flex;align-items:center}
+.dayTitle{justify-content:space-between;margin:14px 0 8px;color:#367745}
+.dayTitle span{font-size:15px;color:#805e32;gap:5px}
+.grid button span{position:absolute;left:2px;bottom:2px;border-radius:6px 12px 5px 12px;background:#fffef0f2;color:#634c32;min-width:1.6em;line-height:1.45}
+.grid .current{box-shadow:0 0 0 2px #65b452}
+.grid button{min-width:0}
+dialog:has(.days) h2{margin-bottom:13px}
+#content .grid+.actions{margin-top:18px}
+@media(max-width:720px){
+  dialog:has(.days){padding:20px 12px}
+  .days{gap:4px}
+  .days button{font-size:clamp(11px,3.35vw,15px);border-radius:9px}
+  .days small{font-size:clamp(10px,2.9vw,13px)}
+  .grid button,.grid .picture{border-radius:10px}
+  .grid button span{border-bottom-left-radius:7px}
+  .grid svg{width:21px;height:21px;top:-3px;right:-1px}
+  .dayTitle{margin-top:12px}
+  .dayTitle span{font-size:14px}
+}
+@media(max-width:375px){
+  #level{font-size:13px;padding:6px 7px}
+  #number{font-size:13px}
+  #content .primary,#content .light{padding:0 10px;font-size:16px}
+}
+@media(max-width:350px){#level svg{display:none}#level{font-size:12px}#pinyin{font-size:13px}}
+@media(min-width:721px) and (max-height:760px){
+  dialog:has(.days){width:515px;padding:18px 25px 22px}
+  .days button{padding:4px 0}
+  .dayTitle{margin-top:7px}
+  .grid{gap:8px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="map" viewBox="0 0 36 36">
+    <g stroke="#92623e" stroke-linejoin="round" stroke-width="2">
+      <path fill="#ffe297" d="M2 10 12 6l12 4 9-4 1 21-10 4-12-4-10 4Z"/>
+      <path fill="#afdb71" d="m2 10 10-4v21L2 31Zm22 0 9-4 1 21-10 4Z"/>
+    </g>
+    <path d="M6 25Q8 14 14 20T25 15" stroke="#996640" fill="none" stroke-width="2" stroke-dasharray="2.5 2.5"/>
+    <path d="M18 9a7 7 0 1114 0q0 4-7 11-7-7-7-11" fill="#ff7954" stroke="#a54d31" stroke-width="1.8"/>
+    <circle cx="25" cy="9" r="2.8" fill="#fff7cb"/>
+  </symbol>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe96a"/><stop offset="1" stop-color="#ffb51b"/></linearGradient>
+  <symbol id="star" viewBox="0 0 36 36">
+    <path d="M15 4Q18-1 21 4l3.2 6.5 7.2 1Q37 12 33 17l-5.2 5.2 1.1 7.3Q29 35 24.4 32L18 28.7 11.6 32Q6 35 7 29.5l1.2-7.3L3 17q-4-5 1.6-5.5l7.2-1Z" fill="url(#gold)" stroke="#e59117" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="m15 12 2.8-5.6M7 15l3-.5" stroke="#fffad1" stroke-linecap="round" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 28 28">
+    <path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2.3" d="M3 11H7l6-5v16l-6-5H3Z"/>
+    <path d="M18 10q4 4 0 8m4-12q7 8 0 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="mute" viewBox="0 0 28 28">
+    <path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2.3" d="M3 11H7l6-5v16l-6-5H3Z"/>
+    <path d="m18 11 7 7m0-7-7 7" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 32 32">
+    <g stroke="#4184ba" stroke-linejoin="round" stroke-width="2">
+      <path d="M2 8q7-2 14 2 7-4 14-2v19q-6-2-14 1-8-3-14-1Z" fill="#81cdf7"/>
+      <path d="M4 5q5-1 12 2 7-3 12-2v18q-7-1-12 3-5-4-12-3Z" fill="#fff"/>
+      <path d="M16 7v18M8 11l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 32 32">
+    <g transform="rotate(42 16 16)" stroke="#ab622c" stroke-width="2.1" stroke-linejoin="round">
+      <rect x="11" y="-1" width="10" height="9" rx="3" fill="#ff9177"/>
+      <path d="M11 6h10v17l-5 9-5-9Z" fill="#ffcf48"/>
+      <path d="M11 23h10l-5 9Z" fill="#fff3c3"/>
+      <path d="M11 8h10" stroke="#fff8dc" stroke-width="3"/>
+      <path d="M16 12v8" stroke="#fff2a4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="bulb" viewBox="0 0 34 34">
+    <path stroke="#f5a622" stroke-width="2.6" stroke-linecap="round" d="M17 2v2M4 6l2.3 2.3M30 6l-2.3 2.3M1.5 17H4m26 0h2.5"/>
+    <path d="M13 25C13 21 8 21 8 15a9 9 0 0118 0c0 6-5 6-5 10Z" fill="#ffe568" stroke="#d49317" stroke-width="2.2"/>
+    <path d="M17 24v-6l-3-3m3 3 3-3M13 28h8m-6 3h4" stroke="#b07b36" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.7 8.7 0 1 1 1.5 8M4 4v6h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m3.5 12.5 5.4 5.4L21 5.9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/></symbol>
+  <symbol id="flag" viewBox="0 0 26 26"><path d="M5 23V4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M5 5c7-5 10 4 17-1v11c-7 5-10-4-17 1Z" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></symbol>
+</defs>
+</svg>
+<div class="game">
+<header>
+  <button class="pill" id="choose"><svg><use href="#map"/></svg>选关</button>
+  <h1 aria-label="句子小森林">
+    <svg viewBox="0 0 410 110" role="img" aria-label="句子小森林">
+      <defs>
+        <g id="logo" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path transform="rotate(-7 65 66)" d="M54 38Q50 51 41 56M52 47Q72 45 94 47Q95 71 91 88Q89 96 77 92M53 63L54 81M54 62Q65 60 75 62L74 78L55 79"/>
+          <path transform="rotate(-3 139 57)" d="M117 39Q136 37 159 39L138 54Q146 67 141 85Q139 92 126 86M111 62Q138 60 166 60"/>
+          <path class="center-char" d="M203 38Q205 60 203 82Q202 92 189 86M183 54Q180 66 174 72M222 52L233 70"/>
+          <path transform="rotate(4 272 60)" d="M254 41H294M274 31V55M270 42Q265 49 251 54M278 42Q285 48 296 52M245 67H268M258 58V89M257 67L243 83M258 68L268 77M280 66H302M290 57V89M290 68L276 84M291 68L304 83"/>
+          <path transform="rotate(7 343 65)" d="M318 55H338M329 38V92M329 56Q323 69 313 76M329 57L339 68M346 54H369M357 37V94M356 55Q350 75 340 84M358 56Q362 70 374 80"/>
+        </g>
+        <g id="leaves" stroke-linejoin="round">
+          <path d="M204 29C186 30 180 19 180 13Q200 10 204 29Z"/>
+          <path d="M207 29C209 9 223 7 234 8Q231 29 207 29Z"/>
+        </g>
+      </defs>
+      <g stroke="#fffdf0" stroke-width="11" fill="#fffdf0"><use href="#leaves"/></g>
+      <use href="#logo" stroke="#fffdf0" stroke-width="22"/>
+      <use href="#logo" stroke="#266748" stroke-width="10"/>
+      <path d="M203 38Q205 60 203 82Q202 92 189 86M183 54Q180 66 174 72M222 52L233 70" fill="none" stroke="#f29726" stroke-width="11.5" stroke-linecap="round"/>
+      <use href="#leaves" stroke="#42854b" fill="#92cf48" stroke-width="3"/>
+      <path d="m23 48-8-6m9 25-13 2m373-17 10-8m-7 24 11 3" stroke="#fffceb" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </h1>
+  <div class="tools">
+    <div class="pill" id="score"><svg><use href="#star"/></svg><span id="count">0</span></div>
+    <button class="pill round" id="voice" aria-label="关闭声音"><svg><use href="#sound"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="status">
+    <button id="level"><svg><use href="#flag"/></svg><span></span></button>
+    <span id="number"></span>
+    <div id="track" aria-hidden="true"></div>
+    <button id="pinyin" role="switch" aria-checked="true">拼音<i></i></button>
+  </div>
+  <section class="lesson">
+    <div class="photo"><div class="picture" id="scene" role="img"></div></div>
+    <div class="sentences">
+      <div class="sample">
+        <h2><svg><use href="#book"/></svg>读一读<button class="listen" id="read" aria-label="朗读例句"><svg><use href="#sound"/></svg></button></h2>
+        <div class="line" id="example"></div>
+      </div>
+      <div class="task">
+        <h2><svg><use href="#pencil"/></svg>仿一仿<button class="listen" id="hear" aria-label="朗读仿写句子"><svg><use href="#sound"/></svg></button></h2>
+        <div class="line" id="answer"></div>
+      </div>
+    </div>
+  </section>
+  <section class="play">
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="choices"></div>
+    <div class="actions">
+      <button id="again" class="light"><svg><use href="#reset"/></svg>重选</button>
+      <button id="verify" class="primary"><svg><use href="#check"/></svg>检查答案</button>
+      <button id="help" class="light"><svg><use href="#bulb"/></svg>提示</button>
+    </div>
+  </section>
+</main>
+</div>
+<dialog aria-labelledby="modalTitle">
+  <button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <h2 id="modalTitle"></h2>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>const {levels,days}={"levels":[{"name":"草地上的小兔","alt":"一只小白兔竖着耳朵，在开满小花的草地上蹦跳。","model":"小鸟在|树上||唱歌|。","py":"xiǎo niǎo zài shù shàng chàng gē","frame":"小兔在|_|_|。","fixed":"xiǎo tù zài","words":["蹦跳 bèng tiào","水里 shuǐ lǐ","草地上 cǎo dì shàng","游泳 yóu yǒng"],"ok":[2,0],"hints":["小兔的脚下是什么地方？","小兔的两只脚都离开地面了，它在做什么？"],"pattern":"谁在什么地方做什么？","start":"小狗在","idea":"想想小狗在哪里，它在做什么。","art":0,"kind":"动作","legacy":0},{"name":"游泳的小鸭","alt":"一只小黄鸭在池塘的水里游泳，身边有几片荷叶。","model":"|小马|在|草地上|奔跑。","py":"xiǎo mǎ zài cǎo dì shàng bēn pǎo","frame":"|_|在|_|游泳。","fixed":"zài yóu yǒng","words":["树上 shù shàng","小鸭 xiǎo yā","小鸡 xiǎo jī","水里 shuǐ lǐ"],"ok":[1,3],"hints":["谁长着扁扁的嘴巴？","看看荷叶，想一想小鸭在哪里游泳。"],"pattern":"谁在什么地方做什么？","start":"","idea":"想一想，下课时，同学们在哪里做什么？","art":1,"kind":"动作","legacy":1},{"art":25,"kind":"动作","alt":"男孩坐在教室里看书","model":"|爸爸|在书房里|写字|。","py":"bà ba zài shū fáng lǐ xiě zì","frame":"|_|在教室里|_|。","fixed":"zài jiào shì lǐ","words":["踢球 tī qiú","小狗 xiǎo gǒu","看书 kàn shū","哥哥 gē ge"],"ok":[3,2],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["男孩手里拿着一本什么？","男孩手里拿着一本什么？"]},{"art":14,"kind":"动作","alt":"蜜蜂停在花朵上","model":"|燕子|在空中|飞翔|。","py":"yàn zi zài kōng zhōng fēi xiáng","frame":"|_|在花丛里|_|。","fixed":"zài huā cóng lǐ","words":["采蜜 cǎi mì","跑步 pǎo bù","蜜蜂 mì fēng","小鱼 xiǎo yú"],"ok":[2,0],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["它身上有条纹，正把头伸向花心。","它身上有条纹，正把头伸向花心。"]},{"art":33,"kind":"动作","alt":"妈妈穿着红围裙炒菜","model":"妈妈在|院子里||扫地|。","py":"mā ma zài yuàn zi lǐ sǎo dì","frame":"妈妈在|_||_|。","fixed":"mā ma zài","words":["厨房里 chú fáng lǐ","炒菜 chǎo cài","河里 hé lǐ","游泳 yóu yǒng"],"ok":[0,1],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["看看锅里冒出的热气。","看看锅里冒出的热气。"]},{"art":10,"kind":"动作","alt":"小狗在草地上追红球","model":"|小羊|在|山上|吃草。","py":"xiǎo yáng zài shān shàng chī cǎo","frame":"|_|在|_|追球。","fixed":"zài zhuī qiú","words":["草地上 cǎo dì shàng","小狗 xiǎo gǒu","小鸡 xiǎo jī","水里 shuǐ lǐ"],"ok":[1,0],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["谁在追着红球跑？","谁在追着红球跑？"]},{"name":"唱歌的小鸟","alt":"小鸟站在树枝上，张开嘴巴唱歌，旁边飘着音符。","model":"我听见|小狗|在|叫|。","py":"wǒ tīng jiàn xiǎo gǒu zài jiào","frame":"我听见|_|在|_|。","fixed":"wǒ tīng jiàn zài","words":["小鸟 xiǎo niǎo","睡觉 shuì jiào","唱歌 chàng gē","小猫 xiǎo māo"],"ok":[0,2],"hints":["谁站在树枝上？","看看小鸟嘴边的音符，它在做什么？"],"pattern":"我听见谁在做什么？","start":"我听见","idea":"闭上眼睛听一听，身边有什么声音？","art":2,"kind":"听见","legacy":2},{"art":27,"kind":"动作","alt":"男孩在操场上踢足球","model":"我在|家里||画画|。","py":"wǒ zài jiā lǐ huà huà","frame":"我在|_||_|。","fixed":"wǒ zài","words":["操场上 cāo chǎng shàng","踢球 tī qiú","船上 chuán shàng","划船 huá chuán"],"ok":[0,1],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["看看脚边的黑白足球。","看看脚边的黑白足球。"]},{"art":18,"kind":"动作","alt":"小鸡低头啄米","model":"|山羊|正在|吃草|。","py":"shān yáng zhèng zài chī cǎo","frame":"|_|正在|_|。","fixed":"zhèng zài","words":["小猫 xiǎo māo","吃米 chī mǐ","弹琴 tán qín","小鸡 xiǎo jī"],"ok":[3,1],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["谁在低头啄地上的米粒？","谁在低头啄地上的米粒？"]},{"art":35,"kind":"动作","alt":"爷爷在河边钓鱼","model":"爷爷在|树下||乘凉|。","py":"yé ye zài shù xià chéng liáng","frame":"爷爷在|_||_|。","fixed":"yé ye zài","words":["炒菜 chǎo cài","厨房 chú fáng","钓鱼 diào yú","河边 hé biān"],"ok":[3,2],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["看看爷爷手中的长竿和水中的鱼线。","看看爷爷手中的长竿和水中的鱼线。"]},{"name":"小猫的玩具","alt":"一只橘色小猫开心地抱着蓝色的毛线球。","model":"|小猴|喜欢|吃香蕉|。","py":"xiǎo hóu xǐ huan chī xiāng jiāo","frame":"|_|喜欢|_|。","fixed":"xǐ huan","words":["吃竹子 chī zhú zi","熊猫 xióng māo","玩线球 wán xiàn qiú","小猫 xiǎo māo"],"ok":[3,2],"hints":["谁长着尖耳朵，还会喵喵叫？","看看它的爪子，抱着什么玩具？"],"pattern":"谁喜欢做什么？","start":"我喜欢","idea":"放学以后，你最喜欢做什么？","art":3,"kind":"喜欢","legacy":3},{"art":9,"kind":"喜欢","alt":"熊猫坐在竹林里吃竹子","model":"|小兔|爱吃|萝卜|。","py":"xiǎo tù ài chī luó bo","frame":"|_|爱吃|_|。","fixed":"ài chī","words":["熊猫 xióng māo","小鱼 xiǎo yú","竹子 zhú zi","苹果 píng guǒ"],"ok":[0,2],"swap":false,"pattern":"先说是谁，再说他喜欢什么。","idea":"你喜欢做什么？用“喜欢”或“爱”说一说。","start":"","hints":["谁的眼睛旁边有两圈黑色的毛？","谁的眼睛旁边有两圈黑色的毛？"]},{"art":26,"kind":"喜欢","alt":"女孩笑着画红花","model":"|弟弟|喜欢|搭积木|。","py":"dì di xǐ huan dā jī mù","frame":"|_|喜欢|_|。","fixed":"xǐ huan","words":["画画 huà huà","爷爷 yé ye","喷水 pēn shuǐ","妹妹 mèi mei"],"ok":[3,0],"swap":false,"pattern":"先说是谁，再说他喜欢什么。","idea":"你喜欢做什么？用“喜欢”或“爱”说一说。","start":"","hints":["谁正拿着彩笔画花？","谁正拿着彩笔画花？"]},{"art":28,"kind":"喜欢","alt":"女孩在操场上跳绳","model":"|哥哥|爱|跑步|。","py":"gē ge ài pǎo bù","frame":"|_|爱|_|。","fixed":"ài","words":["跳绳 tiào shéng","叔叔 shū shu","姐姐 jiě jie","划船 huá chuán"],"ok":[2,0],"swap":false,"pattern":"先说是谁，再说他喜欢什么。","idea":"你喜欢做什么？用“喜欢”或“爱”说一说。","start":"","hints":["看看她两手握着的绳子。","看看她两手握着的绳子。"]},{"art":19,"kind":"喜欢","alt":"小猴在树上吃香蕉","model":"|松鼠|最爱吃|松子|。","py":"sōng shǔ zuì ài chī sōng zǐ","frame":"|_|最爱吃|_|。","fixed":"zuì ài chī","words":["小猴 xiǎo hóu","小鸟 xiǎo niǎo","香蕉 xiāng jiāo","竹子 zhú zi"],"ok":[0,2],"swap":false,"pattern":"先说是谁，再说他喜欢什么。","idea":"你喜欢做什么？用“喜欢”或“爱”说一说。","start":"","hints":["谁拿着一根剥了皮的水果？","谁拿着一根剥了皮的水果？"]},{"art":11,"kind":"看见","alt":"金鱼在水草旁吐泡泡","model":"我看见|小船|在|河上|。","py":"wǒ kàn jiàn xiǎo chuán zài hé shàng","frame":"我看见|_|在|_|。","fixed":"wǒ kàn jiàn zài","words":["金鱼 jīn yú","水里 shuǐ lǐ","小马 xiǎo mǎ","树上 shù shàng"],"ok":[0,1],"swap":false,"pattern":"用“我看见”说出眼前的事。","idea":"看看四周，用“我看见”说一句话。","start":"","hints":["看看吐泡泡的小动物。","看看吐泡泡的小动物。"]},{"art":34,"kind":"看见","alt":"爸爸坐在沙发上看报","model":"我看见|姐姐|在|洗手|。","py":"wǒ kàn jiàn jiě jie zài xǐ shǒu","frame":"我看见|_|在|_|。","fixed":"wǒ kàn jiàn zài","words":["看报 kàn bào","踢球 tī qiú","爸爸 bà ba","奶奶 nǎi nai"],"ok":[2,0],"swap":false,"pattern":"用“我看见”说出眼前的事。","idea":"看看四周，用“我看见”说一句话。","start":"","hints":["戴眼镜的人手里展开了什么？","戴眼镜的人手里展开了什么？"]},{"art":16,"kind":"动作","alt":"蜗牛在带着露珠的叶子上爬","model":"|小虫|在|泥里|爬。","py":"xiǎo chóng zài ní lǐ pá","frame":"|_|在|_|爬。","fixed":"zài pá","words":["天上 tiān shàng","蜗牛 wō niú","叶子上 yè zi shàng","白马 bái mǎ"],"ok":[1,2],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["它背着圆圆的壳，脚下是绿色的。","它背着圆圆的壳，脚下是绿色的。"]},{"art":20,"kind":"动作","alt":"大象用鼻子喷水","model":"|小猫|用|爪子|洗脸。","py":"xiǎo māo yòng zhuǎ zi xǐ liǎn","frame":"|_|用|_|喷水。","fixed":"yòng pēn shuǐ","words":["小鸡 xiǎo jī","翅膀 chì bǎng","鼻子 bí zi","大象 dà xiàng"],"ok":[3,2],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["谁把长长的鼻子举了起来？","谁把长长的鼻子举了起来？"]},{"art":36,"kind":"动作","alt":"奶奶笑着织红围巾","model":"|爸爸|正在|洗车|。","py":"bà ba zhèng zài xǐ chē","frame":"|_|正在|_|。","fixed":"zhèng zài","words":["哥哥 gē ge","织围巾 zhī wéi jīn","游泳 yóu yǒng","奶奶 nǎi nai"],"ok":[3,1],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["看看白头发的老人手中的红毛线。","看看白头发的老人手中的红毛线。"]},{"name":"花儿的颜色","alt":"一朵向日葵开在草地上，它有黄色的花瓣和绿色的叶子。","model":"|天空|是|蓝色|的。","py":"tiān kōng shì lán sè de","frame":"|_|是|_|的。","fixed":"shì de","words":["黄色 huáng sè","花瓣 huā bàn","红色 hóng sè","叶子 yè zi"],"ok":[1,0],"hints":["围着花心的一片一片的，叫什么？","看看花心旁边的一圈花瓣，是什么颜色的？"],"pattern":"什么是什么颜色的？","start":"","idea":"看看你的书包、铅笔或衣服，挑一样写写它的颜色。","art":4,"kind":"颜色","legacy":4},{"art":5,"kind":"颜色","alt":"一个又红又圆的苹果，顶上有一片小绿叶。","model":"|小草|是|绿色|的。","py":"xiǎo cǎo shì lǜ sè de","frame":"|_|是|_|的。","fixed":"shì de","words":["蓝色 lán sè","苹果 píng guǒ","红色 hóng sè","香蕉 xiāng jiāo"],"ok":[1,2],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["仔细看水果的外皮。","仔细看水果的外皮。"]},{"art":23,"kind":"颜色","alt":"荷叶间开着粉色的荷花","model":"|菊花|是|黄色|的。","py":"jú huā shì huáng sè de","frame":"|_|是|_|的。","fixed":"shì de","words":["粉色 fěn sè","向日葵 xiàng rì kuí","荷花 hé huā","黑色 hēi sè"],"ok":[2,0],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["看看水面上盛开的花。","看看水面上盛开的花。"]},{"art":30,"kind":"颜色","alt":"女孩撑着黄伞在雨中走","model":"|书包|是|蓝色|的。","py":"shū bāo shì lán sè de","frame":"|_|是|_|的。","fixed":"shì de","words":["绿色 lǜ sè","足球 zú qiú","雨伞 yǔ sǎn","黄色 huáng sè"],"ok":[2,3],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["她头顶上挡雨的东西是什么颜色？","她头顶上挡雨的东西是什么颜色？"]},{"art":39,"kind":"颜色","alt":"藤上挂着一串紫葡萄","model":"|草莓|是|红色|的。","py":"cǎo méi shì hóng sè de","frame":"|_|是|_|的。","fixed":"shì de","words":["白色 bái sè","紫色 zǐ sè","葡萄 pú tao","西瓜 xī guā"],"ok":[2,1],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["藤上挂着一串什么水果？","藤上挂着一串什么水果？"]},{"art":17,"kind":"颜色","alt":"白马在草地上跑","model":"|乌鸦|的羽毛是|黑色|的。","py":"wū yā de yǔ máo shì hēi sè de","frame":"|_|的毛是|_|的。","fixed":"de máo shì de","words":["小鸭 xiǎo yā","红色 hóng sè","白色 bái sè","小马 xiǎo mǎ"],"ok":[3,2],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["草地上奔驰的小动物有四条腿。","草地上奔驰的小动物有四条腿。"]},{"art":11,"kind":"叠词","alt":"金鱼在水草旁吐泡泡","model":"|荷叶|是|圆圆|的。","py":"hé yè shì yuán yuán de","frame":"|_|是|_|的。","fixed":"shì de","words":["绿绿 lǜ lǜ","水草 shuǐ cǎo","雪花 xuě huā","黑黑 hēi hēi"],"ok":[1,0],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["鱼儿旁边长着什么植物？","鱼儿旁边长着什么植物？"]},{"art":38,"kind":"叠词","alt":"桌上放着一把香蕉","model":"|小河|是|长长|的。","py":"xiǎo hé shì cháng cháng de","frame":"|_|是|_|的。","fixed":"shì de","words":["皮球 pí qiú","弯弯 wān wān","方方 fāng fāng","香蕉 xiāng jiāo"],"ok":[3,1],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["看看桌上水果的形状。","看看桌上水果的形状。"]},{"art":0,"kind":"叠词","alt":"一只小白兔竖着耳朵，在开满小花的草地上蹦跳。","model":"小猫的|尾巴||细细|的。","py":"xiǎo māo de wěi ba xì xì de","frame":"小兔的|_||_|的。","fixed":"xiǎo tù de de","words":["长长 cháng cháng","蓝蓝 lán lán","耳朵 ěr duo","尾巴 wěi ba"],"ok":[2,0],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["找找小兔头顶上竖起来的部分。","找找小兔头顶上竖起来的部分。"]},{"art":12,"kind":"叠词","alt":"青蛙在荷叶上唱歌","model":"小狗的|耳朵||软软|的。","py":"xiǎo gǒu de ěr duo ruǎn ruǎn de","frame":"青蛙的|_||_|的。","fixed":"qīng wā de de","words":["尖尖 jiān jiān","嘴巴 zuǐ ba","尾巴 wěi ba","大大 dà dà"],"ok":[1,3],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["它正张开什么唱歌？","它正张开什么唱歌？"]},{"art":24,"kind":"数量","alt":"白胖的雪人戴着红围巾","model":"树下有|一只||小猫|。","py":"shù xià yǒu yì zhī xiǎo māo","frame":"雪地上有|_||_|。","fixed":"xuě dì shàng yǒu","words":["雪人 xuě rén","小船 xiǎo chuán","一条 yì tiáo","一个 yí ge"],"ok":[3,0],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["戴着红围巾的朋友要用“个”来数。","戴着红围巾的朋友要用“个”来数。"]},{"art":13,"kind":"数量","alt":"松鼠坐在树枝上抱着松果","model":"我看见|一头||大象|。","py":"wǒ kàn jiàn yì tóu dà xiàng","frame":"我看见|_||_|。","fixed":"wǒ kàn jiàn","words":["松鼠 sōng shǔ","一条 yì tiáo","轮船 lún chuán","一只 yì zhī"],"ok":[3,0],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["树枝上的小动物，要用“只”来数。","树枝上的小动物，要用“只”来数。"]},{"art":40,"kind":"数量","alt":"草地上有一棵高大的树","model":"山上有|一座||小屋|。","py":"shān shàng yǒu yí zuò xiǎo wū","frame":"草地上有|_||_|。","fixed":"cǎo dì shàng yǒu","words":["一棵 yì kē","椅子 yǐ zi","一把 yì bǎ","大树 dà shù"],"ok":[0,3],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["树木应该用哪个量词？","树木应该用哪个量词？"]},{"art":22,"kind":"数量","alt":"一道彩虹横跨小河","model":"天上有|一朵||白云|。","py":"tiān shàng yǒu yì duǒ bái yún","frame":"天上有|_||_|。","fixed":"tiān shàng yǒu","words":["彩虹 cǎi hóng","一条 yì tiáo","金鱼 jīn yú","一道 yí dào"],"ok":[3,0],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["雨后天空架起了七彩的桥。","雨后天空架起了七彩的桥。"]},{"art":27,"kind":"数量","alt":"男孩在操场上踢足球","model":"地上有|一本||画册|。","py":"dì shàng yǒu yì běn huà cè","frame":"地上有|_||_|。","fixed":"dì shàng yǒu","words":["一个 yí ge","足球 zú qiú","一棵 yì kē","松树 sōng shù"],"ok":[0,1],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["找找男孩脚边的东西。","找找男孩脚边的东西。"]},{"art":26,"kind":"数量","alt":"女孩笑着画红花","model":"我画了|一条||小河|。","py":"wǒ huà le yì tiáo xiǎo hé","frame":"我画了|_||_|。","fixed":"wǒ huà le","words":["红花 hóng huā","小鸟 xiǎo niǎo","一朵 yì duǒ","一只 yì zhī"],"ok":[2,0],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["看看她的画纸，数花用什么量词？","看看她的画纸，数花用什么量词？"]},{"art":3,"kind":"数量","alt":"一只橘色小猫开心地抱着蓝色的毛线球。","model":"小鸟有|一双||翅膀|。","py":"xiǎo niǎo yǒu yì shuāng chì bǎng","frame":"小猫有|_||_|。","fixed":"xiǎo māo yǒu","words":["一把 yì bǎ","伞 sǎn","一个 yí ge","线球 xiàn qiú"],"ok":[2,3],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["猫咪抱着蓝色的玩具。","猫咪抱着蓝色的玩具。"]},{"art":15,"kind":"数量","alt":"蝴蝶在花丛中飞舞","model":"花园里有|一棵||小树|。","py":"huā yuán lǐ yǒu yì kē xiǎo shù","frame":"花丛里有|_||_|。","fixed":"huā cóng lǐ yǒu","words":["大象 dà xiàng","蝴蝶 hú dié","一只 yì zhī","一头 yì tóu"],"ok":[2,1],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["仔细看花朵上方飞着谁。","仔细看花朵上方飞着谁。"]},{"art":29,"kind":"数量","alt":"男孩在草地上放风筝","model":"妹妹有|一支||铅笔|。","py":"mèi mei yǒu yì zhī qiān bǐ","frame":"哥哥有|_||_|。","fixed":"gē ge yǒu","words":["书 shū","一只 yì zhī","风筝 fēng zheng","一本 yì běn"],"ok":[1,2],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["抬头看，线的另一头是什么？","抬头看，线的另一头是什么？"]},{"art":8,"kind":"数量","alt":"妹妹笑着给花儿浇水，花园里传来她的歌声。","model":"姐姐拿着|一把||尺子|。","py":"jiě jie ná zhe yì bǎ chǐ zi","frame":"妹妹拿着|_||_|。","fixed":"mèi mei ná zhe","words":["围巾 wéi jīn","一条 yì tiáo","一个 yí ge","水壶 shuǐ hú"],"ok":[2,3],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["看看她正在用什么给花浇水。","看看她正在用什么给花浇水。"]},{"name":"红苹果","alt":"一个又红又圆的苹果，顶上有一片小绿叶。","model":"西瓜又|大|又|甜|。","py":"xī guā yòu dà yòu tián","frame":"苹果又|_|又|_|。","fixed":"píng guǒ yòu yòu","words":["长 cháng","圆 yuán","方 fāng","红 hóng"],"ok":[3,1],"swap":true,"hints":["看看苹果的颜色和形状，选一个特点。","再选一个不同的特点，别忘了第二个“又”。"],"pattern":"用两个“又”，说说苹果的两个特点。","start":"","idea":"选一种你爱吃的水果，用两个“又”说说它的特点。","art":5,"kind":"又又","legacy":5},{"art":37,"kind":"又又","alt":"桌上有一个大西瓜和一片切好的西瓜","model":"西红柿又|红|又|小|。","py":"xī hóng shì yòu hóng yòu xiǎo","frame":"西瓜又|_|又|_|。","fixed":"xī guā yòu yòu","words":["细 xì","方 fāng","大 dà","圆 yuán"],"ok":[2,3],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["说一说整个西瓜的大小和形状。","说一说整个西瓜的大小和形状。"]},{"art":38,"kind":"又又","alt":"桌上放着一把香蕉","model":"橘子又|酸|又|甜|。","py":"jú zi yòu suān yòu tián","frame":"香蕉又|_|又|_|。","fixed":"xiāng jiāo yòu yòu","words":["弯 wān","直 zhí","紫 zǐ","黄 huáng"],"ok":[0,3],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["看看香蕉的样子和颜色。","看看香蕉的样子和颜色。"]},{"art":40,"kind":"又又","alt":"草地上有一棵高大的树","model":"小草又|嫩|又|绿|。","py":"xiǎo cǎo yòu nèn yòu lǜ","frame":"大树又|_|又|_|。","fixed":"dà shù yòu yòu","words":["壮 zhuàng","细 xì","高 gāo","矮 ǎi"],"ok":[2,0],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["看看这棵大树的树干有多粗。","看看这棵大树的树干有多粗。"]},{"art":6,"kind":"又又","alt":"蓝天上飘着一朵白云，长得像一只毛茸茸的小绵羊。","model":"棉花又|白|又|软|。","py":"mián huā yòu bái yòu ruǎn","frame":"白云又|_|又|_|。","fixed":"bái yún yòu yòu","words":["轻 qīng","黑 hēi","硬 yìng","白 bái"],"ok":[3,0],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["云朵白白的，轻轻飘在天上。","云朵白白的，轻轻飘在天上。"]},{"art":23,"kind":"又又","alt":"荷叶间开着粉色的荷花","model":"月亮又|圆|又|亮|。","py":"yuè liang yòu yuán yòu liàng","frame":"荷叶又|_|又|_|。","fixed":"hé yè yòu yòu","words":["圆 yuán","方 fāng","绿 lǜ","红 hóng"],"ok":[0,2],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["仔细看花朵旁边的叶子。","仔细看花朵旁边的叶子。"]},{"art":9,"kind":"又又","alt":"熊猫坐在竹林里吃竹子","model":"小鸡又|小|又|黄|。","py":"xiǎo jī yòu xiǎo yòu huáng","frame":"竹子又|_|又|_|。","fixed":"zhú zi yòu yòu","words":["圆 yuán","红 hóng","直 zhí","绿 lǜ"],"ok":[2,3],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["看看熊猫身后的竹竿。","看看熊猫身后的竹竿。"]},{"art":24,"kind":"又又","alt":"白胖的雪人戴着红围巾","model":"火球又|红|又|热|。","py":"huǒ qiú yòu hóng yòu rè","frame":"白雪又|_|又|_|。","fixed":"bái xuě yòu yòu","words":["冷 lěng","黑 hēi","白 bái","烫 tàng"],"ok":[2,0],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["想想用手摸雪的感觉。","想想用手摸雪的感觉。"]},{"art":39,"kind":"又又","alt":"藤上挂着一串紫葡萄","model":"蓝莓又|小|又|圆|。","py":"lán méi yòu xiǎo yòu yuán","frame":"葡萄又|_|又|_|。","fixed":"pú tao yòu yòu","words":["圆 yuán","黄 huáng","方 fāng","紫 zǐ"],"ok":[3,0],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["只看一颗葡萄，它是什么颜色、什么形状？","只看一颗葡萄，它是什么颜色、什么形状？"]},{"art":20,"kind":"又又","alt":"大象用鼻子喷水","model":"兔耳朵又|长|又|软|。","py":"tù ěr duo yòu cháng yòu ruǎn","frame":"象鼻子又|_|又|_|。","fixed":"xiàng bí zi yòu yòu","words":["方 fāng","短 duǎn","长 cháng","粗 cū"],"ok":[3,2],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["看看大象能伸到高处的鼻子。","看看大象能伸到高处的鼻子。"]},{"art":0,"kind":"比","alt":"一只小白兔竖着耳朵，在开满小花的草地上蹦跳。","model":"弟弟的|个子|比哥哥的|矮|。","py":"dì di de gè zi bǐ gē ge de ǎi","frame":"小兔的|_|比小猫的|_|。","fixed":"xiǎo tù de bǐ xiǎo māo de","words":["短 duǎn","长 cháng","翅膀 chì bǎng","耳朵 ěr duo"],"ok":[3,1],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["比比两种小动物头上竖起的部分。","比比两种小动物头上竖起的部分。"]},{"art":16,"kind":"比","alt":"蜗牛在带着露珠的叶子上爬","model":"|小狗|比乌龟走得|快|。","py":"xiǎo gǒu bǐ wū guī zǒu de kuài","frame":"|_|比兔子走得|_|。","fixed":"bǐ tù zi zǒu de","words":["慢 màn","蜗牛 wō niú","小鸟 xiǎo niǎo","高 gāo"],"ok":[1,0],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["谁背着壳，走一步要好久？","谁背着壳，走一步要好久？"]},{"art":17,"kind":"比","alt":"白马在草地上跑","model":"|汽车|比单车跑得|快|。","py":"qì chē bǐ dān chē pǎo de kuài","frame":"|_|比蜗牛跑得|_|。","fixed":"bǐ wō niú pǎo de","words":["圆 yuán","金鱼 jīn yú","快 kuài","小马 xiǎo mǎ"],"ok":[3,2],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["看看谁在草地上飞奔。","看看谁在草地上飞奔。"]},{"art":35,"kind":"比","alt":"爷爷在河边钓鱼","model":"妹妹的|头发|比我的|长|。","py":"mèi mei de tóu fa bǐ wǒ de cháng","frame":"爷爷的|_|比我的|_|。","fixed":"yé ye de bǐ wǒ de","words":["头发 tóu fa","甜 tián","翅膀 chì bǎng","白 bái"],"ok":[0,3],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["看看爷爷帽子下露出的部分。","看看爷爷帽子下露出的部分。"]},{"art":13,"kind":"比","alt":"松鼠坐在树枝上抱着松果","model":"大象的|鼻子|比牛的|长|。","py":"dà xiàng de bí zi bǐ niú de cháng","frame":"松鼠的|_|比兔子的|_|。","fixed":"sōng shǔ de bǐ tù zi de","words":["咸 xián","鱼鳍 yú qí","大 dà","尾巴 wěi ba"],"ok":[3,2],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["找找松鼠身后毛茸茸的部分。","找找松鼠身后毛茸茸的部分。"]},{"art":4,"kind":"叠词","alt":"一朵向日葵开在草地上，它有黄色的花瓣和绿色的叶子。","model":"|红红|的|苹果|真好看！","py":"hóng hóng de píng guǒ zhēn hǎo kàn","frame":"|_|的|_|真好看！","fixed":"de zhēn hǎo kàn","words":["雨伞 yǔ sǎn","蓝蓝 lán lán","黄黄 huáng huáng","花瓣 huā bàn"],"ok":[2,3],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["花心周围是什么颜色？","花心周围是什么颜色？"]},{"art":7,"kind":"叠词","alt":"夜空中挂着一弯金色的月亮，两头细细翘起，像一只小船。","model":"|圆圆|的|皮球|真可爱！","py":"yuán yuán de pí qiú zhēn kě ài","frame":"|_|的|_|真可爱！","fixed":"de zhēn kě ài","words":["月亮 yuè liang","方方 fāng fāng","书包 shū bāo","弯弯 wān wān"],"ok":[3,0],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["抬头看看夜空中最亮的东西。","抬头看看夜空中最亮的东西。"]},{"art":10,"kind":"动作","alt":"小狗在草地上追红球","model":"|小鱼|欢快地|游泳|。","py":"xiǎo yú huān kuài de yóu yǒng","frame":"|_|欢快地|_|。","fixed":"huān kuài de","words":["织布 zhī bù","小船 xiǎo chuán","小狗 xiǎo gǒu","奔跑 bēn pǎo"],"ok":[2,3],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["谁在开心地追球？","谁在开心地追球？"]},{"art":2,"kind":"动作","alt":"小鸟站在树枝上，张开嘴巴唱歌，旁边飘着音符。","model":"|青蛙|高兴地|跳跃|。","py":"qīng wā gāo xìng de tiào yuè","frame":"|_|高兴地|_|。","fixed":"gāo xìng de","words":["唱歌 chàng gē","刷牙 shuā yá","小鸡 xiǎo jī","小鸟 xiǎo niǎo"],"ok":[3,0],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["看一看树枝上方的音符。","看一看树枝上方的音符。"]},{"art":18,"kind":"动作","alt":"小鸡低头啄米","model":"|姐姐|低头|写字|。","py":"jiě jie dī tóu xiě zì","frame":"|_|低头|_|。","fixed":"dī tóu","words":["白云 bái yún","啄米 zhuó mǐ","小鸡 xiǎo jī","踢球 tī qiú"],"ok":[2,1],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["谁用尖尖的嘴吃东西？","谁用尖尖的嘴吃东西？"]},{"name":"天上的白云","alt":"蓝天上飘着一朵白云，长得像一只毛茸茸的小绵羊。","model":"天上的|星星|像|宝石|。","py":"tiān shàng de xīng xing xiàng bǎo shí","frame":"天上的|_|像|_|。","fixed":"tiān shàng de xiàng","words":["绵羊 mián yáng","太阳 tài yáng","白云 bái yún","小鱼 xiǎo yú"],"ok":[2,0],"hints":["蓝天上飘着什么白白的东西？","白云和绵羊都白白的、软绵绵的。"],"pattern":"比喻就是打比方。白云和绵羊都白白的、软绵绵的。","start":"","idea":"想想圆圆的太阳像什么，用“像”写一句话。","art":6,"kind":"比喻","legacy":6,"clue":"比喻 · 找一找，两样东西哪里像？"},{"name":"弯月亮","alt":"夜空中挂着一弯金色的月亮，两头细细翘起，像一只小船。","model":"|圆圆|的月亮像|银盘|。","py":"yuán yuán de yuè liang xiàng yín pán","frame":"|_|的月亮像|_|。","fixed":"de yuè liang xiàng","words":["弯弯 wān wān","直直 zhí zhí","皮球 pí qiú","小船 xiǎo chuán"],"ok":[0,3],"hints":["这轮月亮的两头翘起来了，它是什么形状的？","弯月和小船的两头都翘起来。"],"pattern":"比喻就是打比方。弯月和小船的两头都翘起来。","start":"","idea":"看看树叶的形状，想想它像什么。","art":7,"kind":"比喻","legacy":7,"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":22,"kind":"比喻","alt":"一道彩虹横跨小河","model":"|小路|像一条|带子|。","py":"xiǎo lù xiàng yì tiáo dài zi","frame":"|_|像一座|_|。","fixed":"xiàng yí zuò","words":["彩虹 cǎi hóng","木门 mù mén","河水 hé shuǐ","小桥 xiǎo qiáo"],"ok":[0,3],"swap":false,"pattern":"比喻就是打比方。彩虹和拱桥都弯弯的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["看看天空中弯弯的彩虹，哪样东西也能横跨小河？","彩虹和拱桥都弯弯的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":40,"kind":"比喻","alt":"草地上有一棵高大的树","model":"|蘑菇|像一把|小伞|。","py":"mó gu xiàng yì bǎ xiǎo sǎn","frame":"|_|像一把|_|。","fixed":"xiàng yì bǎ","words":["大树 dà shù","绿伞 lǜ sǎn","石头 shí tou","铅笔 qiān bǐ"],"ok":[0,1],"swap":false,"pattern":"比喻就是打比方。树冠和撑开的伞都能遮住阳光。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["大片的树叶撑开来，可以帮我们遮太阳。","树冠和撑开的伞都能遮住阳光。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":21,"kind":"比喻","alt":"太阳从山后升起","model":"|星星|像一颗颗|钻石|。","py":"xīng xing xiàng yì kē kē zuàn shí","frame":"|_|像一个|_|。","fixed":"xiàng yí ge","words":["太阳 tài yáng","火球 huǒ qiú","冰块 bīng kuài","雪花 xuě huā"],"ok":[0,1],"swap":false,"pattern":"比喻就是打比方。太阳和火球都又红又热。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想想太阳的颜色和温度。","太阳和火球都又红又热。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":4,"kind":"比喻","alt":"一朵向日葵开在草地上，它有黄色的花瓣和绿色的叶子。","model":"|小草|像绿色的|地毯|。","py":"xiǎo cǎo xiàng lǜ sè de dì tǎn","frame":"|_|像金色的|_|。","fixed":"xiàng jīn sè de","words":["月牙 yuè yá","太阳 tài yáng","葵花 kuí huā","小河 xiǎo hé"],"ok":[2,1],"swap":false,"pattern":"比喻就是打比方。葵花和太阳都是金灿灿的，花瓣像阳光。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["黄色花瓣向四面展开，像发出的光。","葵花和太阳都是金灿灿的，花瓣像阳光。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":12,"kind":"比喻","alt":"青蛙在荷叶上唱歌","model":"|弯弯|的小河像|丝带|。","py":"wān wān de xiǎo hé xiàng sī dài","frame":"|_|的荷叶像|_|。","fixed":"de hé yè xiàng","words":["盘子 pán zi","尖尖 jiān jiān","圆圆 yuán yuán","铅笔 qiān bǐ"],"ok":[2,0],"swap":false,"pattern":"比喻就是打比方。荷叶和盘子都又圆又平。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["看看青蛙脚下的荷叶，又圆又平。","荷叶和盘子都又圆又平。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":39,"kind":"比喻","alt":"藤上挂着一串紫葡萄","model":"|雨点|像一颗颗|珠子|。","py":"yǔ diǎn xiàng yì kē kē zhū zi","frame":"|_|像一颗颗|_|。","fixed":"xiàng yì kē kē","words":["宝石 bǎo shí","白云 bái yún","葡萄 pú tao","小桥 xiǎo qiáo"],"ok":[2,0],"swap":false,"pattern":"比喻就是打比方。葡萄和宝石都在阳光下闪闪发亮。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["一颗颗紫色的果子圆溜溜的，还闪着光。","葡萄和宝石都在阳光下闪闪发亮。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":38,"kind":"比喻","alt":"桌上放着一把香蕉","model":"|小路|弯得像|长蛇|。","py":"xiǎo lù wān de xiàng cháng shé","frame":"|_|弯得像|_|。","fixed":"wān de xiàng","words":["西瓜 xī guā","月牙 yuè yá","方桌 fāng zhuō","香蕉 xiāng jiāo"],"ok":[3,1],"swap":false,"pattern":"比喻就是打比方。香蕉和月牙都是弯弯的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想一想夜空中哪样东西也两头弯。","香蕉和月牙都是弯弯的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":37,"kind":"比喻","alt":"桌上有一个大西瓜和一片切好的西瓜","model":"|皮球|圆得像|月亮|。","py":"pí qiú yuán de xiàng yuè liang","frame":"|_|圆得像|_|。","fixed":"yuán de xiàng","words":["皮球 pí qiú","铅笔 qiān bǐ","西瓜 xī guā","尺子 chǐ zi"],"ok":[2,0],"swap":false,"pattern":"比喻就是打比方。西瓜和皮球都圆滚滚的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["找一种也能滚来滚去的玩具。","西瓜和皮球都圆滚滚的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":13,"kind":"比喻","alt":"松鼠坐在树枝上抱着松果","model":"小猫的|眼睛|像|宝石|。","py":"xiǎo māo de yǎn jing xiàng bǎo shí","frame":"松鼠的|_|像|_|。","fixed":"sōng shǔ de xiàng","words":["尾巴 wěi ba","翅膀 chì bǎng","大伞 dà sǎn","筷子 kuài zi"],"ok":[0,2],"swap":false,"pattern":"比喻就是打比方。松鼠蓬松的大尾巴像一把撑开的伞。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想想大尾巴蓬松地撑开时像什么。","松鼠蓬松的大尾巴像一把撑开的伞。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":16,"kind":"比喻","alt":"蜗牛在带着露珠的叶子上爬","model":"蝴蝶的|翅膀|像|扇子|。","py":"hú dié de chì bǎng xiàng shàn zi","frame":"蜗牛的|_|像|_|。","fixed":"wō niú de xiàng","words":["小房子 xiǎo fáng zi","壳 ké","羽毛 yǔ máo","围巾 wéi jīn"],"ok":[1,0],"swap":false,"pattern":"比喻就是打比方。小房子能保护我们，壳也能保护蜗牛。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["蜗牛遇到危险可以把身体缩进哪里？","小房子能保护我们，壳也能保护蜗牛。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":0,"kind":"比喻","alt":"一只小白兔竖着耳朵，在开满小花的草地上蹦跳。","model":"熊猫的|眼睛|像|黑豆|。","py":"xióng māo de yǎn jing xiàng hēi dòu","frame":"小兔的|_|像|_|。","fixed":"xiǎo tù de xiàng","words":["翅膀 chì bǎng","棉球 mián qiú","尾巴 wěi ba","细线 xì xiàn"],"ok":[2,1],"swap":false,"pattern":"比喻就是打比方。兔尾巴和棉球都又白又软。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想象小兔身后白白的、毛茸茸的小团。","兔尾巴和棉球都又白又软。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":20,"kind":"比喻","alt":"大象用鼻子喷水","model":"长颈鹿的|脖子|像|长杆|。","py":"cháng jǐng lù de bó zi xiàng cháng gān","frame":"大象的|_|像|_|。","fixed":"dà xiàng de xiàng","words":["耳朵 ěr duo","细针 xì zhēn","腿 tuǐ","柱子 zhù zi"],"ok":[2,3],"swap":false,"pattern":"比喻就是打比方。象腿和柱子都又粗又直。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["找一找大象身上又粗又直的部分。","象腿和柱子都又粗又直。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":24,"kind":"比喻","alt":"白胖的雪人戴着红围巾","model":"|落叶|像一只只|蝴蝶|。","py":"luò yè xiàng yì zhī zhī hú dié","frame":"|_|像一片片|_|。","fixed":"xiàng yí piàn piàn","words":["大树 dà shù","鹅毛 é máo","雪花 xuě huā","石头 shí tou"],"ok":[2,1],"swap":false,"pattern":"比喻就是打比方。雪花和鹅毛都白白的、轻轻的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["从天上轻轻飘下来的白色小东西像什么？","雪花和鹅毛都白白的、轻轻的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":18,"kind":"比喻","alt":"小鸡低头啄米","model":"|小猫|像个|毛球|。","py":"xiǎo māo xiàng ge máo qiú","frame":"|_|像个|_|。","fixed":"xiàng ge","words":["小鸡 xiǎo jī","铅笔 qiān bǐ","小绒球 xiǎo róng qiú","大衣柜 dà yī guì"],"ok":[0,2],"swap":false,"pattern":"比喻就是打比方。小鸡和小绒球都又圆又毛茸茸的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["看看小鸡圆圆的身体和软软的绒毛。","小鸡和小绒球都又圆又毛茸茸的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":29,"kind":"比喻","alt":"男孩在草地上放风筝","model":"|白帆|像一片|云朵|。","py":"bái fān xiàng yí piàn yún duǒ","frame":"|_|像一只|_|。","fixed":"xiàng yì zhī","words":["书桌 shū zhuō","乌龟 wū guī","彩蝶 cǎi dié","风筝 fēng zheng"],"ok":[3,2],"swap":false,"pattern":"比喻就是打比方。风筝和彩蝶都披着漂亮的颜色，在空中飞舞。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["哪种小动物也能在空中飞舞，翅膀还有好几种颜色？","风筝和彩蝶都披着漂亮的颜色，在空中飞舞。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":11,"kind":"比喻","alt":"金鱼在水草旁吐泡泡","model":"|水珠|像透明的|玻璃球|。","py":"shuǐ zhū xiàng tòu míng de bō li qiú","frame":"|_|像红色的|_|。","fixed":"xiàng hóng sè de","words":["方盒子 fāng hé zi","鱼尾 yú wěi","石头 shí tou","小扇子 xiǎo shàn zi"],"ok":[1,3],"swap":false,"pattern":"比喻就是打比方。金鱼的尾巴和展开的小扇子形状很像。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["看看金鱼身后展开的部分。","金鱼的尾巴和展开的小扇子形状很像。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":30,"kind":"比喻","alt":"女孩撑着黄伞在雨中走","model":"|红灯笼|像朵|大红花|。","py":"hóng dēng long xiàng duǒ dà hóng huā","frame":"|_|像朵|_|。","fixed":"xiàng duǒ","words":["小河 xiǎo hé","白雪 bái xuě","小黄花 xiǎo huáng huā","黄雨伞 huáng yǔ sǎn"],"ok":[3,2],"swap":false,"pattern":"比喻就是打比方。从上往下看，伞面和花朵一样向四周展开。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想象从上面往下看，撑开的伞是什么样子？","从上往下看，伞面和花朵一样向四周展开。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":32,"kind":"比喻","alt":"女孩一边弹琴一边唱歌","model":"|鸟叫声|像动听的|歌声|。","py":"niǎo jiào shēng xiàng dòng tīng de gē shēng","frame":"|_|像清脆的|_|。","fixed":"xiàng qīng cuì de","words":["树叶 shù yè","花瓣 huā bàn","琴声 qín shēng","铃声 líng shēng"],"ok":[2,3],"swap":false,"pattern":"比喻就是打比方。琴声和铃声听起来都很清脆。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["闭上眼睛想一想，哪两样东西都能发出好听的声音？","琴声和铃声听起来都很清脆。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":21,"kind":"拟人","alt":"太阳从山后升起","model":"|月亮|露出了|笑脸|。","py":"yuè liang lù chū le xiào liǎn","frame":"|_|露出了|_|。","fixed":"lù chū le","words":["爷爷 yé ye","太阳 tài yáng","书包 shū bāo","笑脸 xiào liǎn"],"ok":[1,3],"swap":false,"pattern":"拟人就是把事物当作人来写。太阳从山后升起来，写成它在对我们笑。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象清晨谁在山后悄悄地笑。","太阳从山后升起来，写成它在对我们笑。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":23,"kind":"拟人","alt":"荷叶间开着粉色的荷花","model":"|小草|向我|招手|。","py":"xiǎo cǎo xiàng wǒ zhāo shǒu","frame":"|_|向我|_|。","fixed":"xiàng wǒ","words":["荷花 hé huā","做饭 zuò fàn","妹妹 mèi mei","点头 diǎn tóu"],"ok":[0,3],"swap":false,"pattern":"拟人就是把事物当作人来写。荷花随风摇了摇，就成了在向我们点头。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["风吹过水面，谁轻轻摇动着花朵？","荷花随风摇了摇，就成了在向我们点头。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":2,"kind":"拟人","alt":"小鸟站在树枝上，张开嘴巴唱歌，旁边飘着音符。","model":"|小河|在山间|唱歌|。","py":"xiǎo hé zài shān jiān chàng gē","frame":"|_|在枝头|_|。","fixed":"zài zhī tóu","words":["刷牙 shuā yá","小鸟 xiǎo niǎo","练歌 liàn gē","奶奶 nǎi nai"],"ok":[1,2],"swap":false,"pattern":"拟人就是把事物当作人来写。小鸟叽叽喳喳地叫，写成它在练习唱歌。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象小鸟要参加比赛，正在练习唱歌。","小鸟叽叽喳喳地叫，写成它在练习唱歌。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":4,"kind":"拟人","alt":"一朵向日葵开在草地上，它有黄色的花瓣和绿色的叶子。","model":"|柳树|对着湖面|梳头|。","py":"liǔ shù duì zhe hú miàn shū tóu","frame":"|_|对着太阳|_|。","fixed":"duì zhe tài yáng","words":["葵花 kuí huā","踢球 tī qiú","哥哥 gē ge","微笑 wēi xiào"],"ok":[0,3],"swap":false,"pattern":"拟人就是把事物当作人来写。葵花朝着太阳开，写成它在对太阳微笑。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["谁把黄黄的花盘朝向太阳，露出了笑容？","葵花朝着太阳开，写成它在对太阳微笑。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":6,"kind":"拟人","alt":"蓝天上飘着一朵白云，长得像一只毛茸茸的小绵羊。","model":"|春风|在林间|捉迷藏|。","py":"chūn fēng zài lín jiān zhuō mí cáng","frame":"|_|在天上|_|。","fixed":"zài tiān shàng","words":["叔叔 shū shu","白云 bái yún","散步 sàn bù","织毛衣 zhī máo yī"],"ok":[1,2],"swap":false,"pattern":"拟人就是把事物当作人来写。白云慢慢飘过天空，写成它在悠闲地散步。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象天上的白色云朵慢悠悠地走着。","白云慢慢飘过天空，写成它在悠闲地散步。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":40,"kind":"拟人","alt":"草地上有一棵高大的树","model":"|小草|穿上了|绿衣裳|。","py":"xiǎo cǎo chuān shàng le lǜ yī shang","frame":"|_|撑开了|_|。","fixed":"chēng kāi le","words":["红帽子 hóng mào zi","爸爸 bà ba","绿伞 lǜ sǎn","大树 dà shù"],"ok":[3,2],"swap":false,"pattern":"拟人就是把事物当作人来写。树枝向四周伸展，写成大树为我们撑伞。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象树爷爷伸开枝叶，给大家遮太阳。","树枝向四周伸展，写成大树为我们撑伞。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":5,"kind":"拟人","alt":"一个又红又圆的苹果，顶上有一片小绿叶。","model":"|晚霞|染红了|脸|。","py":"wǎn xiá rǎn hóng le liǎn","frame":"|_|羞红了|_|。","fixed":"xiū hóng le","words":["苹果 píng guǒ","脸 liǎn","姐姐 jiě jie","课本 kè běn"],"ok":[0,1],"swap":false,"pattern":"拟人就是把事物当作人来写。苹果的皮红了，写成它害羞得脸红了。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["看看这个红红的水果，想象它害羞的样子。","苹果的皮红了，写成它害羞得脸红了。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":14,"kind":"拟人","alt":"蜜蜂停在花朵上","model":"|小河|忙着|赶路|。","py":"xiǎo hé máng zhe gǎn lù","frame":"|_|忙着|_|。","fixed":"máng zhe","words":["妈妈 mā ma","看报纸 kàn bào zhǐ","上班 shàng bān","蜜蜂 mì fēng"],"ok":[3,2],"swap":false,"pattern":"拟人就是把事物当作人来写。蜜蜂飞去采蜜，写成它赶着去上班。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["花丛是它的工作地点，它像人一样去工作。","蜜蜂飞去采蜜，写成它赶着去上班。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":15,"kind":"拟人","alt":"蝴蝶在花丛中飞舞","model":"|雪花|在空中|跳舞|。","py":"xuě huā zài kōng zhōng tiào wǔ","frame":"|_|在花间|_|。","fixed":"zài huā jiān","words":["蝴蝶 hú dié","钓鱼 diào yú","跳舞 tiào wǔ","阿姨 ā yí"],"ok":[0,2],"swap":false,"pattern":"拟人就是把事物当作人来写。蝴蝶在花间飞来飞去，写成它在跳舞。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["翅膀一上一下，像在花丛里表演舞蹈。","蝴蝶在花间飞来飞去，写成它在跳舞。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":12,"kind":"拟人","alt":"青蛙在荷叶上唱歌","model":"|蟋蟀|在草丛里|弹琴|。","py":"xī shuài zài cǎo cóng lǐ tán qín","frame":"|_|在荷叶上|_|。","fixed":"zài hé yè shàng","words":["哥哥 gē ge","青蛙 qīng wā","唱歌 chàng gē","写字 xiě zì"],"ok":[1,2],"swap":false,"pattern":"拟人就是把事物当作人来写。青蛙呱呱地叫，写成它在荷叶上唱歌。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["把呱呱的叫声想成一场演唱会。","青蛙呱呱地叫，写成它在荷叶上唱歌。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":7,"kind":"拟人","alt":"夜空中挂着一弯金色的月亮，两头细细翘起，像一只小船。","model":"|星星|眨着|眼睛|。","py":"xīng xing zhǎ zhe yǎn jing","frame":"|_|弯着|_|。","fixed":"wān zhe","words":["眉毛 méi máo","书本 shū běn","月亮 yuè liang","奶奶 nǎi nai"],"ok":[2,0],"swap":false,"pattern":"拟人就是把事物当作人来写。月牙弯弯的，写成月亮笑弯了眉毛。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象夜空中的月牙笑起来，把眉毛也笑弯了。","月牙弯弯的，写成月亮笑弯了眉毛。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":24,"kind":"拟人","alt":"白胖的雪人戴着红围巾","model":"|春雨|轻轻地|敲门|。","py":"chūn yǔ qīng qīng de qiāo mén","frame":"|_|轻轻地|_|。","fixed":"qīng qīng de","words":["雪花 xuě huā","妹妹 mèi mei","烧水 shāo shuǐ","跳舞 tiào wǔ"],"ok":[0,3],"swap":false,"pattern":"拟人就是把事物当作人来写。雪花在空中打着转儿落下，写成它在跳舞。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["冬天白色的小精灵在空中转圈。","雪花在空中打着转儿落下，写成它在跳舞。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":11,"kind":"拟人","alt":"金鱼在水草旁吐泡泡","model":"|小虫|和花朵|说话|。","py":"xiǎo chóng hé huā duǒ shuō huà","frame":"|_|和水草|_|。","fixed":"hé shuǐ cǎo","words":["扫地 sǎo dì","聊天 liáo tiān","金鱼 jīn yú","爸爸 bà ba"],"ok":[2,1],"swap":false,"pattern":"拟人就是把事物当作人来写。金鱼吐出一串泡泡，写成它在和水草聊天。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["把一串串泡泡想成鱼儿说的话。","金鱼吐出一串泡泡，写成它在和水草聊天。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":16,"kind":"拟人","alt":"蜗牛在带着露珠的叶子上爬","model":"|露珠|在草尖|玩耍|。","py":"lù zhū zài cǎo jiān wán shuǎ","frame":"|_|在叶子上|_|。","fixed":"zài yè zi shàng","words":["散步 sàn bù","小明 xiǎo míng","炒菜 chǎo cài","蜗牛 wō niú"],"ok":[3,0],"swap":false,"pattern":"拟人就是把事物当作人来写。蜗牛慢慢爬，写成它在悠闲地散步。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["谁背着小房子悠闲地走着？","蜗牛慢慢爬，写成它在悠闲地散步。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":22,"kind":"拟人","alt":"一道彩虹横跨小河","model":"|小溪|系上了|银腰带|。","py":"xiǎo xī jì shàng le yín yāo dài","frame":"|_|戴上了|_|。","fixed":"dài shàng le","words":["天空 tiān kōng","彩头巾 cǎi tóu jīn","旧手套 jiù shǒu tào","阿姨 ā yí"],"ok":[0,1],"swap":false,"pattern":"拟人就是把事物当作人来写。雨后出现了彩虹，写成天空戴上了彩色的头巾。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["把天空想成小姑娘，彩虹就是她戴的头巾。","雨后出现了彩虹，写成天空戴上了彩色的头巾。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":39,"kind":"拟人","alt":"藤上挂着一串紫葡萄","model":"|小草|挤在一起|说笑|。","py":"xiǎo cǎo jǐ zài yì qǐ shuō xiào","frame":"|_|挤在一起|_|。","fixed":"jǐ zài yì qǐ","words":["葡萄 pú tao","聊天 liáo tiān","同学 tóng xué","跳绳 tiào shéng"],"ok":[0,1],"swap":false,"pattern":"拟人就是把事物当作人来写。葡萄一颗挨着一颗，写成它们正挤在一起聊天。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["一颗挨着一颗的果子，会悄悄说什么？","葡萄一颗挨着一颗，写成它们正挤在一起聊天。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":1,"kind":"拟人","alt":"一只小黄鸭在池塘的水里游泳，身边有几片荷叶。","model":"|小鱼|和浪花|捉迷藏|。","py":"xiǎo yú hé làng huā zhuō mí cáng","frame":"|_|和荷叶|_|。","fixed":"hé hé yè","words":["小鸭 xiǎo yā","拍皮球 pāi pí qiú","老师 lǎo shī","打招呼 dǎ zhāo hu"],"ok":[0,3],"swap":false,"pattern":"拟人就是把事物当作人来写。小鸭游到荷叶旁边，写成它在向荷叶问好。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象水里的小动物在说“你好”。","小鸭游到荷叶旁边，写成它在向荷叶问好。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":13,"kind":"拟人","alt":"松鼠坐在树枝上抱着松果","model":"|小熊|抱着蜂蜜|做美梦|。","py":"xiǎo xióng bào zhe fēng mì zuò měi mèng","frame":"|_|抱着松果|_|。","fixed":"bào zhe sōng guǒ","words":["看电视 kàn diàn shì","偷笑 tōu xiào","松鼠 sōng shǔ","爷爷 yé ye"],"ok":[2,1],"swap":false,"pattern":"拟人就是把事物当作人来写。松鼠抱着松果，写成它像得了礼物的孩子一样偷笑。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["猜猜谁找到了松果，正偷偷乐呢？","松鼠抱着松果，写成它像得了礼物的孩子一样偷笑。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":17,"kind":"拟人","alt":"白马在草地上跑","model":"|小溪|邀请鱼儿|做客|。","py":"xiǎo xī yāo qǐng yú ér zuò kè","frame":"|_|邀请春风|_|。","fixed":"yāo qǐng chūn fēng","words":["赛跑 sài pǎo","做饭 zuò fàn","儿童 ér tóng","小马 xiǎo mǎ"],"ok":[3,0],"swap":false,"pattern":"拟人就是把事物当作人来写。小马迎着风跑，写成它在邀请春风和自己比赛。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["草地上是谁想和风比比速度？","小马迎着风跑，写成它在邀请春风和自己比赛。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":3,"kind":"拟人","alt":"一只橘色小猫开心地抱着蓝色的毛线球。","model":"|春风|请花儿|跳舞|。","py":"chūn fēng qǐng huā ér tiào wǔ","frame":"|_|请线球|_|。","fixed":"qǐng xiàn qiú","words":["做客 zuò kè","小红 xiǎo hóng","小猫 xiǎo māo","种树 zhòng shù"],"ok":[2,0],"swap":false,"pattern":"拟人就是把事物当作人来写。小猫抱着线球，写成它请线球来家里做客。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["看看谁抱住了蓝色线球，仿佛在说“欢迎你”。","小猫抱着线球，写成它请线球来家里做客。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"name":"花园里的歌声","clue":"听，妹妹在花园里唱歌呢！","alt":"妹妹笑着给花儿浇水，花园里传来她的歌声。","model":"哥哥一边|走路|，一边|说话|。","py":"gē ge yì biān zǒu lù yì biān shuō huà","frame":"妹妹一边|_|，一边|_|。","fixed":"mèi mei yì biān yì biān","words":["游泳 yóu yǒng","浇花 jiāo huā","唱歌 chàng gē","睡觉 shuì jiào"],"ok":[1,2],"swap":true,"hints":["妹妹手里拿着水壶，花园里还传来了她的歌声。","哪两件事能一起做？想想水壶和歌声。"],"pattern":"用两个“一边”，说说妹妹同时在做哪两件事。","start":"","idea":"用两个“一边”，写出你能同时做的两件事。","art":8,"kind":"一边","legacy":8},{"art":32,"kind":"一边","alt":"女孩一边弹琴一边唱歌","model":"我一边|走路|，一边|背诗|。","py":"wǒ yì biān zǒu lù yì biān bèi shī","frame":"我一边|_|，一边|_|。","fixed":"wǒ yì biān yì biān","words":["唱歌 chàng gē","弹琴 tán qín","游泳 yóu yǒng","睡觉 shuì jiào"],"ok":[1,0],"swap":true,"pattern":"用“一边……一边……”说两件同时做的事。","idea":"想一想，你能同时做哪两件事？用两个“一边”写一写。","start":"","hints":["看看指尖的琴键和嘴边飘出来的音符。","看看指尖的琴键和嘴边飘出来的音符。"]},{"art":29,"kind":"一边","alt":"男孩在草地上放风筝","model":"哥哥一边|走|，一边|看花|。","py":"gē ge yì biān zǒu yì biān kàn huā","frame":"哥哥一边|_|，一边|_|。","fixed":"gē ge yì biān yì biān","words":["潜水 qián shuǐ","放风筝 fàng fēng zheng","跑 pǎo","睡觉 shuì jiào"],"ok":[2,1],"swap":true,"pattern":"用“一边……一边……”说两件同时做的事。","idea":"想一想，你能同时做哪两件事？用两个“一边”写一写。","start":"","hints":["看看他的脚和他手里的长线。","看看他的脚和他手里的长线。"]},{"art":36,"kind":"一边","alt":"奶奶笑着织红围巾","model":"奶奶一边|散步|，一边|聊天|。","py":"nǎi nai yì biān sàn bù yì biān liáo tiān","frame":"奶奶一边|_|，一边|_|。","fixed":"nǎi nai yì biān yì biān","words":["熟睡 shú shuì","织围巾 zhī wéi jīn","跳水 tiào shuǐ","笑 xiào"],"ok":[1,3],"swap":true,"pattern":"用“一边……一边……”说两件同时做的事。","idea":"想一想，你能同时做哪两件事？用两个“一边”写一写。","start":"","hints":["看一看奶奶的双手和她的表情。","看一看奶奶的双手和她的表情。"]},{"art":30,"kind":"一边","alt":"女孩撑着黄伞在雨中走","model":"我一边|吃饭|，一边|听歌|。","py":"wǒ yì biān chī fàn yì biān tīng gē","frame":"我一边|_|，一边|_|。","fixed":"wǒ yì biān yì biān","words":["跳水 tiào shuǐ","撑伞 chēng sǎn","睡觉 shuì jiào","走路 zǒu lù"],"ok":[1,3],"swap":true,"pattern":"用“一边……一边……”说两件同时做的事。","idea":"想一想，你能同时做哪两件事？用两个“一边”写一写。","start":"","hints":["雨中女孩的手和脚分别在做什么？","雨中女孩的手和脚分别在做什么？"]},{"art":19,"kind":"先再","alt":"小猴在树上吃香蕉","model":"我先|洗手|，再|吃饭|。","py":"wǒ xiān xǐ shǒu zài chī fàn","frame":"我先|_|，再|_|。","fixed":"wǒ xiān zài","words":["吃香蕉 chī xiāng jiāo","剥皮 bāo pí","拍球 pāi qiú","关灯 guān dēng"],"ok":[1,0],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["吃香蕉前，要先去掉外面的什么？","吃香蕉前，要先去掉外面的什么？"]},{"art":31,"kind":"先再","alt":"男孩在洗手池前刷牙","model":"弟弟先|穿衣|，再|出门|。","py":"dì di xiān chuān yī zài chū mén","frame":"弟弟先|_|，再|_|。","fixed":"dì di xiān zài","words":["钓鱼 diào yú","刷牙 shuā yá","拍球 pāi qiú","挤牙膏 jǐ yá gāo"],"ok":[3,1],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["先在牙刷上挤上什么，才能刷出泡泡？","先在牙刷上挤上什么，才能刷出泡泡？"]},{"art":26,"kind":"先再","alt":"女孩笑着画红花","model":"我先|洗菜|，再|炒菜|。","py":"wǒ xiān xǐ cài zài chǎo cài","frame":"我先|_|，再|_|。","fixed":"wǒ xiān zài","words":["点火 diǎn huǒ","游泳 yóu yǒng","画花 huà huā","涂色 tú sè"],"ok":[2,3],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["先画出花的轮廓，再给它穿上红衣服。","先画出花的轮廓，再给它穿上红衣服。"]},{"art":35,"kind":"先再","alt":"爷爷在河边钓鱼","model":"爷爷先|挖坑|，再|种树|。","py":"yé ye xiān wā kēng zài zhòng shù","frame":"爷爷先|_|，再|_|。","fixed":"yé ye xiān zài","words":["扫地 sǎo dì","弹琴 tán qín","挂鱼饵 guà yú ěr","下钩 xià gōu"],"ok":[2,3],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["钓鱼前，要先在鱼钩上挂好鱼爱吃的东西。","钓鱼前，要先在鱼钩上挂好鱼爱吃的东西。"]},{"art":25,"kind":"先再","alt":"男孩坐在教室里看书","model":"我先|拿笔|，再|写字|。","py":"wǒ xiān ná bǐ zài xiě zì","frame":"我先|_|，再|_|。","fixed":"wǒ xiān zài","words":["读书 dú shū","跳绳 tiào shéng","睡觉 shuì jiào","翻开书 fān kāi shū"],"ok":[3,0],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["书合着能看见里面的故事吗？","书合着能看见里面的故事吗？"]},{"art":21,"kind":"一就","alt":"太阳从山后升起","model":"|春天|一到，花就|开了|。","py":"chūn tiān yí dào huā jiù kāi le","frame":"|_|一亮，太阳就|_|。","fixed":"yí liàng tài yáng jiù","words":["天 tiān","升起 shēng qǐ","落下 luò xià","水 shuǐ"],"ok":[0,1],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["想一想清晨东方的天空发生了什么变化。","想一想清晨东方的天空发生了什么变化。"]},{"art":10,"kind":"一就","alt":"小狗在草地上追红球","model":"|小猫|一饿就|叫|。","py":"xiǎo māo yí è jiù jiào","frame":"|_|一见球就|_|。","fixed":"yí jiàn qiú jiù","words":["写字 xiě zì","追 zhuī","小狗 xiǎo gǒu","小鱼 xiǎo yú"],"ok":[2,1],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["谁看见红球就跑了过去？","谁看见红球就跑了过去？"]},{"art":27,"kind":"一就","alt":"男孩在操场上踢足球","model":"|姐姐|一下课就|跳绳|。","py":"jiě jie yí xià kè jiù tiào shéng","frame":"|_|一下课就|_|。","fixed":"yí xià kè jiù","words":["爷爷 yé ye","踢球 tī qiú","炒菜 chǎo cài","哥哥 gē ge"],"ok":[3,1],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["下课后，男孩的脚边有什么？","下课后，男孩的脚边有什么？"]},{"art":18,"kind":"一就","alt":"小鸡低头啄米","model":"|小兔|一见我就|跑|。","py":"xiǎo tù yí jiàn wǒ jiù pǎo","frame":"|_|一见米就|_|。","fixed":"yí jiàn mǐ jiù","words":["啄 zhuó","大树 dà shù","小鸡 xiǎo jī","唱歌 chàng gē"],"ok":[2,0],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["看看尖尖的小嘴碰到了什么。","看看尖尖的小嘴碰到了什么。"]},{"art":34,"kind":"一就","alt":"爸爸坐在沙发上看报","model":"|妈妈|一回家就|做饭|。","py":"mā ma yì huí jiā jiù zuò fàn","frame":"|_|一坐下就|_|。","fixed":"yí zuò xià jiù","words":["游泳 yóu yǒng","看报 kàn bào","小马 xiǎo mǎ","爸爸 bà ba"],"ok":[3,1],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["看一看沙发上那个人的手里有什么。","看一看沙发上那个人的手里有什么。"]},{"art":40,"kind":"越来越","alt":"草地上有一棵高大的树","model":"|小河|越来越|宽|。","py":"xiǎo hé yuè lái yuè kuān","frame":"|_|越来越|_|。","fixed":"yuè lái yuè","words":["桌子 zhuō zi","大树 dà shù","甜 tián","高 gāo"],"ok":[1,3],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["树木一年一年向上长。","树木一年一年向上长。"]},{"art":37,"kind":"越来越","alt":"桌上有一个大西瓜和一片切好的西瓜","model":"|小苗|越长越|高|。","py":"xiǎo miáo yuè zhǎng yuè gāo","frame":"|_|越长越|_|。","fixed":"yuè zhǎng yuè","words":["大 dà","细 xì","西瓜 xī guā","尺子 chǐ zi"],"ok":[2,0],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["地里的瓜慢慢长成一个大圆球。","地里的瓜慢慢长成一个大圆球。"]},{"art":22,"kind":"越来越","alt":"一道彩虹横跨小河","model":"|天色|越来越|暗|。","py":"tiān sè yuè lái yuè àn","frame":"|_|越来越|_|。","fixed":"yuè lái yuè","words":["课本 kè běn","彩虹 cǎi hóng","亮 liàng","饿 è"],"ok":[1,2],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["雨后天放晴，七种颜色渐渐清晰了。","雨后天放晴，七种颜色渐渐清晰了。"]},{"art":28,"kind":"越来越","alt":"女孩在操场上跳绳","model":"|小鸟|越飞越|远|。","py":"xiǎo niǎo yuè fēi yuè yuǎn","frame":"|_|越跳越|_|。","fixed":"yuè tiào yuè","words":["姐姐 jiě jie","爸爸 bà ba","甜 tián","高 gāo"],"ok":[0,3],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["对着绳子，看她的脚离地面有多远。","对着绳子，看她的脚离地面有多远。"]},{"art":33,"kind":"越来越","alt":"妈妈穿着红围裙炒菜","model":"|果子|越来越|红|。","py":"guǒ zi yuè lái yuè hóng","frame":"|_|越来越|_|。","fixed":"yuè lái yuè","words":["香 xiāng","冷 lěng","足球 zú qiú","饭菜 fàn cài"],"ok":[3,0],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["锅里的菜炒热了，鼻子能闻到什么？","锅里的菜炒热了，鼻子能闻到什么？"]},{"art":9,"kind":"动作","alt":"熊猫坐在竹林里吃竹子","model":"|小猫|坐在|窗台上|。","py":"xiǎo māo zuò zài chuāng tái shàng","frame":"|_|坐在|_|。","fixed":"zuò zài","words":["竹林里 zhú lín lǐ","荷叶上 hé yè shàng","蝴蝶 hú dié","熊猫 xióng māo"],"ok":[3,0],"swap":false,"pattern":"看清谁在做什么，把动作说清楚。","idea":"看看窗外，谁在哪里做什么？","start":"","hints":["找一找黑白相间的朋友，它身后长着什么？","找一找黑白相间的朋友，它身后长着什么？"]},{"art":28,"kind":"喜欢","alt":"女孩在操场上跳绳","model":"|妹妹|喜欢在花园里|浇花|。","py":"mèi mei xǐ huan zài huā yuán lǐ jiāo huā","frame":"|_|喜欢在操场上|_|。","fixed":"xǐ huan zài cāo chǎng shàng","words":["姐姐 jiě jie","爷爷 yé ye","钓鱼 diào yú","跳绳 tiào shéng"],"ok":[0,3],"swap":false,"pattern":"先说是谁，再说他喜欢什么。","idea":"你喜欢做什么？用“喜欢”或“爱”说一说。","start":"","hints":["看看女孩手中弯成大圈的绳子。","看看女孩手中弯成大圈的绳子。"]},{"art":31,"kind":"看见","alt":"男孩在洗手池前刷牙","model":"我看见|爸爸|在|洗脸|。","py":"wǒ kàn jiàn bà ba zài xǐ liǎn","frame":"我看见|_|在|_|。","fixed":"wǒ kàn jiàn zài","words":["下棋 xià qí","刷牙 shuā yá","弟弟 dì di","奶奶 nǎi nai"],"ok":[2,1],"swap":false,"pattern":"用“我看见”说出眼前的事。","idea":"看看四周，用“我看见”说一句话。","start":"","hints":["洗手池前的小朋友拿着什么？","洗手池前的小朋友拿着什么？"]},{"art":1,"kind":"颜色","alt":"一只小黄鸭在池塘的水里游泳，身边有几片荷叶。","model":"|小兔|的毛是|白色|的。","py":"xiǎo tù de máo shì bái sè de","frame":"|_|的毛是|_|的。","fixed":"de máo shì de","words":["紫色 zǐ sè","小鸭 xiǎo yā","大象 dà xiàng","黄色 huáng sè"],"ok":[1,3],"swap":false,"pattern":"用颜色来介绍一样东西。","idea":"选一件文具，说说它是什么颜色的。","start":"","hints":["池塘里游来一只什么颜色的小动物？","池塘里游来一只什么颜色的小动物？"]},{"art":13,"kind":"数量","alt":"松鼠坐在树枝上抱着松果","model":"小猫抱着|一个||线球|。","py":"xiǎo māo bào zhe yí ge xiàn qiú","frame":"松鼠抱着|_||_|。","fixed":"sōng shǔ bào zhe","words":["一颗 yì kē","一匹 yì pǐ","小马 xiǎo mǎ","松果 sōng guǒ"],"ok":[0,3],"swap":false,"pattern":"数一数，给事物配上合适的量词。","idea":"书包里有什么？说清楚有多少。","start":"","hints":["看看松鼠怀里棕色的小果子。","看看松鼠怀里棕色的小果子。"]},{"art":33,"kind":"叠词","alt":"妈妈穿着红围裙炒菜","model":"|蓝蓝|的|天空|真美！","py":"lán lán de tiān kōng zhēn měi","frame":"|_|的|_|真美！","fixed":"de zhēn měi","words":["红红 hóng hóng","雨伞 yǔ sǎn","围裙 wéi qún","黑黑 hēi hēi"],"ok":[0,2],"swap":false,"pattern":"把字叠起来，读起来更有趣。","idea":"试着用“圆圆”或“弯弯”写一句话。","start":"","hints":["妈妈炒菜时，在衣服外面系了什么？","妈妈炒菜时，在衣服外面系了什么？"]},{"art":24,"kind":"又又","alt":"白胖的雪人戴着红围巾","model":"糖果又|香|又|甜|。","py":"táng guǒ yòu xiāng yòu tián","frame":"雪人又|_|又|_|。","fixed":"xuě rén yòu yòu","words":["胖 pàng","白 bái","瘦 shòu","黑 hēi"],"ok":[1,0],"swap":true,"pattern":"用“又……又……”说出两个特点。","idea":"挑一样喜欢的东西，用两个“又”夸夸它。","start":"","hints":["看看戴红围巾的朋友，它的身体是什么样的？","看看戴红围巾的朋友，它的身体是什么样的？"]},{"art":20,"kind":"比","alt":"大象用鼻子喷水","model":"小狗的|耳朵|比我的|大|。","py":"xiǎo gǒu de ěr duo bǐ wǒ de dà","frame":"大象的|_|比我的|_|。","fixed":"dà xiàng de bǐ wǒ de","words":["鼻子 bí zi","绿 lǜ","尾巴 wěi ba","长 cháng"],"ok":[0,3],"swap":false,"pattern":"用“比”把两样东西的不同说清楚。","idea":"选两种动物，用“比”说说哪里不一样。","start":"","hints":["找一找大象身上会喷水的地方。","找一找大象身上会喷水的地方。"]},{"art":7,"kind":"比喻","alt":"夜空中挂着一弯金色的月亮，两头细细翘起，像一只小船。","model":"|小河|像一条|银带|。","py":"xiǎo hé xiàng yì tiáo yín dài","frame":"|_|像一根|_|。","fixed":"xiàng yì gēn","words":["月亮 yuè liang","香蕉 xiāng jiāo","木棍 mù gùn","星星 xīng xing"],"ok":[0,1],"swap":false,"pattern":"比喻就是打比方。月牙和香蕉都是黄色的，弯弯的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["想想哪种水果也是黄黄的、弯弯的。","月牙和香蕉都是黄色的，弯弯的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":27,"kind":"比喻","alt":"男孩在操场上踢足球","model":"|月亮|圆得像|银盘|。","py":"yuè liang yuán de xiàng yín pán","frame":"|_|圆得像|_|。","fixed":"yuán de xiàng","words":["树叶 shù yè","球门 qiú mén","足球 zú qiú","西瓜 xī guā"],"ok":[2,3],"swap":false,"pattern":"比喻就是打比方。足球和西瓜都是圆滚滚的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["看看男孩脚边的东西，哪种水果和它一样圆？","足球和西瓜都是圆滚滚的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":15,"kind":"拟人","alt":"蝴蝶在花丛中飞舞","model":"|鱼儿|在水里|做游戏|。","py":"yú ér zài shuǐ lǐ zuò yóu xì","frame":"|_|在花丛里|_|。","fixed":"zài huā cóng lǐ","words":["弟弟 dì di","看书 kàn shū","捉迷藏 zhuō mí cáng","蝴蝶 hú dié"],"ok":[3,2],"swap":false,"pattern":"拟人就是把事物当作人来写。蝴蝶一会儿出现，一会儿藏起来，写成它在捉迷藏。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象它藏到花朵后面，等你来找。","蝴蝶一会儿出现，一会儿藏起来，写成它在捉迷藏。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":6,"kind":"拟人","alt":"蓝天上飘着一朵白云，长得像一只毛茸茸的小绵羊。","model":"|春风|给花儿|讲故事|。","py":"chūn fēng gěi huā ér jiǎng gù shi","frame":"|_|给小草|_|。","fixed":"gěi xiǎo cǎo","words":["煮面 zhǔ miàn","讲故事 jiǎng gù shi","爸爸 bà ba","白云 bái yún"],"ok":[3,1],"swap":false,"pattern":"拟人就是把事物当作人来写。想象小草是听故事的孩子，白云是讲故事的朋友。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象天上的云朵在给草地上的朋友讲童话。","想象小草是听故事的孩子，白云是讲故事的朋友。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":23,"kind":"比喻","alt":"荷叶间开着粉色的荷花","model":"|绿叶|像一只|小船|。","py":"lǜ yè xiàng yì zhī xiǎo chuán","frame":"|_|像一把|_|。","fixed":"xiàng yì bǎ","words":["荷花 hé huā","尺子 chǐ zi","小伞 xiǎo sǎn","荷叶 hé yè"],"ok":[3,2],"swap":false,"pattern":"比喻就是打比方。圆圆的荷叶能像小伞一样挡雨。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["水面上哪样东西又绿又圆，能帮小鱼挡雨？","圆圆的荷叶能像小伞一样挡雨。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":16,"kind":"比喻","alt":"蜗牛在带着露珠的叶子上爬","model":"|雨点|像一颗颗|珍珠|。","py":"yǔ diǎn xiàng yì kē kē zhēn zhū","frame":"|_|像一颗颗|_|。","fixed":"xiàng yì kē kē","words":["水晶球 shuǐ jīng qiú","树枝 shù zhī","露珠 lù zhū","小扇子 xiǎo shàn zi"],"ok":[2,0],"swap":false,"pattern":"比喻就是打比方。露珠和水晶球都圆圆的、亮晶晶的。","idea":"想一想，身边有什么像别的东西？用“像”写下来。","start":"","hints":["找找蜗牛旁边那些透明的小圆点。","露珠和水晶球都圆圆的、亮晶晶的。"],"clue":"比喻 · 找一找，两样东西哪里像？"},{"art":5,"kind":"拟人","alt":"一个又红又圆的苹果，顶上有一片小绿叶。","model":"|花儿|对我|点头|。","py":"huā ér duì wǒ diǎn tóu","frame":"|_|对我|_|。","fixed":"duì wǒ","words":["跳绳 tiào shéng","微笑 wēi xiào","苹果 píng guǒ","姐姐 jiě jie"],"ok":[2,1],"swap":false,"pattern":"拟人就是把事物当作人来写。画中的苹果有一张笑脸，写成它在冲我们微笑。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["仔细看红苹果的小嘴巴，它在对你做什么表情？","画中的苹果有一张笑脸，写成它在冲我们微笑。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":40,"kind":"拟人","alt":"草地上有一棵高大的树","model":"|月亮|陪我|散步|。","py":"yuè liang péi wǒ sàn bù","frame":"|_|陪我|_|。","fixed":"péi wǒ","words":["唱戏 chàng xì","大树 dà shù","乘凉 chéng liáng","石头 shí tou"],"ok":[1,2],"swap":false,"pattern":"拟人就是把事物当作人来写。大树给我们遮住阳光，写成它像朋友一样陪着我们。","idea":"想象花草、太阳或小动物会像人一样做什么。","start":"","hints":["想象这位绿头发的朋友和你一起坐在树荫下。","大树给我们遮住阳光，写成它像朋友一样陪着我们。"],"clue":"拟人 · 想一想，它会像人一样做什么？"},{"art":26,"kind":"一边","alt":"女孩笑着画红花","model":"爸爸一边|做饭|，一边|说话|。","py":"bà ba yì biān zuò fàn yì biān shuō huà","frame":"妹妹一边|_|，一边|_|。","fixed":"mèi mei yì biān yì biān","words":["笑 xiào","划船 huá chuán","洗澡 xǐ zǎo","画画 huà huà"],"ok":[3,0],"swap":true,"pattern":"用“一边……一边……”说两件同时做的事。","idea":"想一想，你能同时做哪两件事？用两个“一边”写一写。","start":"","hints":["看看妹妹手里的彩笔和她脸上的表情。","看看妹妹手里的彩笔和她脸上的表情。"]},{"art":36,"kind":"先再","alt":"奶奶笑着织红围巾","model":"妈妈先|买布|，再|做衣服|。","py":"mā ma xiān mǎi bù zài zuò yī fu","frame":"奶奶先|_|，再|_|。","fixed":"nǎi nai xiān zài","words":["洗衣 xǐ yī","跳绳 tiào shéng","织围巾 zhī wéi jīn","买毛线 mǎi máo xiàn"],"ok":[3,2],"swap":false,"pattern":"用“先……再……”说清做事的顺序。","idea":"早上起床后，你先做什么，再做什么？","start":"","hints":["看看奶奶手里的围巾，要先买什么？","看看奶奶手里的围巾，要先买什么？"]},{"art":2,"kind":"一就","alt":"小鸟站在树枝上，张开嘴巴唱歌，旁边飘着音符。","model":"风一吹，|树叶|就|摇动|。","py":"fēng yì chuī shù yè jiù yáo dòng","frame":"天一亮，|_|就|_|。","fixed":"tiān yí liàng jiù","words":["唱歌 chàng gē","小鸟 xiǎo niǎo","金鱼 jīn yú","写字 xiě zì"],"ok":[1,0],"swap":false,"pattern":"用“一……就……”说两件紧接着发生的事。","idea":"用“一……就……”说说你放学回家会做什么。","start":"","hints":["清早，树枝上传来了谁的歌声？","清早，树枝上传来了谁的歌声？"]},{"art":21,"kind":"越来越","alt":"太阳从山后升起","model":"|风筝|越飞越|高|。","py":"fēng zheng yuè fēi yuè gāo","frame":"|_|越升越|_|。","fixed":"yuè shēng yuè","words":["甜 tián","太阳 tài yáng","高 gāo","课桌 kè zhuō"],"ok":[1,2],"swap":false,"pattern":"用两个“越”说出事物的变化。","idea":"想想小树怎么长大，用两个“越”说一说。","start":"","hints":["清晨，太阳从山后慢慢升到了哪里？","清晨，太阳从山后慢慢升到了哪里？"]}],"days":["谁在做什么","颜色与数量","说出特点","比喻","拟人","连起来说","综合复习"]};
+const $ = selector => document.querySelector(selector);
+const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+const storageKey = 'sentenceForest.v2';
+const perDay=20;
+const dayOf = i => Math.floor(i/perDay);
+const numberOf = i => i%perDay+1;
+const range = day => Array.from({length:perDay},(_,i)=>day*perDay+i);
+const label = i => '第 '+(dayOf(i)+1)+' 天 · 第 '+numberOf(i)+' 题';
+function readSave(){
+  const current=JSON.parse(localStorage.getItem(storageKey));
+  if(current) return current;
+  const old=JSON.parse(localStorage.getItem('sentenceForest.v1'));
+  if(!old) return {};
+  const convert = n=>levels.findIndex(q=>q.legacy===Number(n));
+  const writings={};
+  for(const [n,text] of Object.entries(old.writings||{})){
+    if(convert(n)>=0) writings[convert(n)]=text;
+  }
+  return {...old,index:convert(old.index),medals:(old.medals||[]).map(convert),writings};
+}
+let saved = {}, local = true;
+try { saved=readSave() } catch {local=false}
+const medals = new Set((Array.isArray(saved.medals)?saved.medals:[]).filter(i=>Number.isInteger(i)&&levels[i]));
+const writings = saved.writings || {};
+const drafts = saved.drafts || {};
+const positions = saved.positions || {};
+let index = Number.isInteger(saved.index) && levels[saved.index] ? saved.index : 0;
+const day = ()=>dayOf(index);
+const completed = d => range(d).filter(i=>medals.has(i)).length;
+function resume(d){
+  const i=positions[d];
+  if(dayOf(i)===d && !medals.has(i))return i;
+  return range(d).find(n=>!medals.has(n)) ?? d*perDay;
+}
+let pinyin = saved.pinyin !== false, sound = saved.sound !== false;
+let picked, focusSlot, solved, toastTimer, speaking;
+const modal = $('dialog'), content = $('#content');
+const level = () => levels[index];
+const splitWord = n => level().words[n].split(' ');
+const textOf = n => splitWord(n)[0];
+const correct = (n,slot) => level().swap ? level().ok.includes(n) : level().ok[slot] === n;
+function store(){
+  positions[day()]=index;
+  if(solved||picked.every(n=>n===null)) delete drafts[index];
+  else drafts[index]=[...picked];
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({index,pinyin,sound,medals:[...medals],writings,drafts,positions,solved,picked}));
+    local=true;
+  } catch {
+    if(local)toast('浏览器没有开启存储，这次进度只能暂时保留。');
+    local=false;
+  }
+}
+function toast(text){
+  const target = $('#toast');
+  (modal.open?modal:document.body).append(target);
+  clearTimeout(toastTimer); target.textContent=text; target.hidden=false;
+  toastTimer = setTimeout(()=>target.hidden=true,2700);
+}
+const synth = window.speechSynthesis;
+function stopSpeech(){
+  speaking=null;
+  if(synth) synth.cancel();
+}
+function speak(text, explicit=false){
+  if(!sound) {
+    if(explicit) toast('声音已关，点右上角的小喇叭打开吧。');
+    return;
+  }
+  const fail = ()=> { if(explicit) toast('暂时无法朗读，请检查设备的中文语音。') };
+  if(!synth || !window.SpeechSynthesisUtterance) return fail();
+  stopSpeech();
+  const line = new SpeechSynthesisUtterance(text);
+  line.lang='zh-CN';line.rate=.79;
+  const voices = synth.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang));
+  const voice = voices.find(v=>/Tingting|婷婷/i.test(v.name)) || voices.find(v=>v.localService) || voices[0];
+  if (voice) line.voice=voice;
+  line.onerror=()=>{if(speaking===line) fail()};
+  speaking=line;
+  synth.speak(line);
+}
+function settings(){
+  document.body.classList.toggle('no-py',!pinyin);
+  resizeLines();
+  $('#pinyin').setAttribute('aria-checked',String(pinyin));
+  $('#voice').innerHTML=icon(sound?'sound':'mute');
+  $('#voice').setAttribute('aria-label',sound?'关闭声音':'打开声音');
+}
+function notice(text='',style=''){
+  const msg = $('#message');
+  msg.className=style;
+  msg.textContent=text || (solved?'写对啦！再读一遍你的句子吧。':level().clue || '点一点，选词填空');
+}
+function progress(){
+  $('#count').textContent=medals.size;
+  $('#score').setAttribute('aria-label','已获得 '+medals.size+' 颗星星，共 140 颗');
+  $('#level span').textContent='第 '+(day()+1)+' 天 · '+days[day()];
+  $('#number').textContent=numberOf(index)+' / '+perDay;
+  $('#track').innerHTML=range(day()).map(i=>'<i class="'+(medals.has(i)?'done ':'')+(i===index?'here':'')+'"></i>').join('');
+}
+function sheet(i){return 'picture '+(levels[i].art<9?'':levels[i].art<25?'sheet0':'sheet1')}
+function art(i){
+  const n=levels[i].art;
+  if(n<9) return '--x:'+[0.42,50,99.58][n%3]+'%;--y:'+[0.36,49.68,99.27][Math.floor(n/3)]+'%';
+  const cell=(n-9)%16;
+  const pos=k=>(k+.04)/3.08*100+'%';
+  return '--size:411%;--x:'+pos(cell%4)+';--y:'+pos(Math.floor(cell/4));
+}
+function word(text,syllables,color=''){
+  const chars=[...text].map(c=>{
+    if(/[，。！？]/.test(c)) return '<span class="punct">'+c+'</span>';
+    return '<span class="glyph"><span class="py" aria-hidden="true">'+syllables.shift()+'</span>'+c+'</span>';
+  });
+  return '<span class="word '+color+'">'+chars.join('')+'</span>';
+}
+function token(i){
+  const [text,...syllables]=splitWord(i);
+  return word(text,syllables);
+}
+// Keep the longest combinations (including wrong choices) inside the paper.
+function fitLine(el){
+  el.style.fontSize='';
+  if(el.scrollWidth>el.clientWidth+1){
+    const px=parseFloat(getComputedStyle(el).fontSize);
+    el.style.fontSize=Math.floor(px*(el.clientWidth-6)/el.scrollWidth)+'px';
+  }
+}
+function resizeLines(){
+  fitLine($('#example'));fitLine($('#answer'));
+}
+window.addEventListener('resize',resizeLines);
+function sentence(isModel){
+  const q=level();
+  const el=$(isModel?'#example':'#answer');
+  let part=0, syllables=(isModel?q.py:q.fixed).split(' ');
+  const parts=(isModel?q.model:q.frame).split('|');
+  const len=parts.join('').replace(/[，。！？]/g,'').length;
+  const size = isModel ? len : len+3;
+  el.className='line'+(size>=11?' longest':size>=9?' long':'');
+  el.innerHTML=parts.map((s,i)=>{
+    if(!s) return '';
+    if(s==='_'){
+      const k=part++, n=picked[k];
+      return '<button data-slot="'+k+'" class="slot '+(k?'orange':'blue')+(n===null?' empty':' filled')+(focusSlot===k?' target':'')+'" aria-label="第'+(k+1)+'空，'+(n===null?'点这里选中':textOf(n)+(solved?'':'，点这里移除'))+'" '+(solved?'disabled':'')+'>'+(n===null?'':token(n))+'</button>';
+    }
+    if(/^[。！？，]$/.test(s)) return '<span class="punct">'+s+'</span>';
+    return word(s,syllables,isModel&&i%2?(part++?'orange':'blue'):'');
+  }).join('');
+  fitLine(el);
+}
+function fill(){
+  sentence(false);
+  $('#choices').innerHTML=level().words.map((w,n)=>'<button class="choice'+(picked.includes(n)?' used':'')+'" data-id="'+n+'" '+(picked.includes(n)||solved?'disabled':'')+'>'+token(n)+'</button>').join('');
+  $('#verify').innerHTML=solved?'下一步'+icon('arrow'):icon('check')+'检查答案';
+}
+let justFinished=false, lastHint=null;
+function loadLevel(n,reset=false,restore=false){
+  stopSpeech();
+  index=n;focusSlot=null;lastHint=null;
+  solved=Boolean(restore && saved.solved && medals.has(n));
+  justFinished=solved && completed(day())===perDay;
+  picked=solved?saved.picked:!reset&&drafts[n]?[...drafts[n]]:[null,null];
+  const scene=$('#scene');
+  scene.className=sheet(n);scene.style.cssText=art(n);
+  scene.setAttribute('aria-label',level().alt);
+  settings();progress();sentence(true);fill();notice();store();
+}
+function answerText(){
+  let k=0;
+  return level().frame.split('|').map(s=>{
+    if(s!=='_') return s;
+    const n=picked[k++];
+    return n===null?'什么':textOf(n);
+  }).join('');
+}
+function firstNeeded(){
+  const empty=picked.indexOf(null);
+  return empty!==-1 ? empty : picked.findIndex((n,k)=>!correct(n,k));
+}
+function hint(){
+  if(solved) return speak(answerText(),true);
+  const k=focusSlot??firstNeeded();
+  if(k===-1){notice('都填好啦，点“检查答案”吧！','good');return}
+  const q=level();
+  const correctWord=q.swap?q.ok.find(n=>!picked.includes(n)):q.ok[k];
+  const text=lastHint===q.hints[k]?'试试把“'+textOf(correctWord)+'”放进'+(k?'橙':'蓝')+'色框里。':q.hints[k];
+  lastHint=text;
+  notice(text,'notice');speak(text);
+  $('#answer [data-slot="'+k+'"]').classList.add('target');
+}
+function chooseWord(n){
+  if(solved || picked.includes(n)) return;
+  const k=focusSlot??picked.indexOf(null);
+  if(k===-1){notice('想换词？先点句子里要换的词。','notice');return}
+  picked[k]=n;focusSlot=null;
+  fill();store();notice(picked.includes(null)?'再选一个词吧！':'填好啦，点“检查答案”吧！');
+  speak(textOf(n));
+}
+function editSlot(k){
+  if(solved) return;
+  if(picked[k]===null && focusSlot===k) focusSlot=null;
+  else{picked[k]=null;focusSlot=k}
+  fill();notice();store();
+}
+function verify(){
+  if(solved) return reward();
+  if(picked.includes(null)) {
+    notice('还有空格呢，选词填满它吧！','notice');
+    $('#answer .empty').classList.add('target');return;
+  }
+  const bad=picked.map((n,k)=>!correct(n,k));
+  if(bad.some(Boolean)){
+    bad.forEach((b,k)=>{if(b) $('#answer [data-slot="'+k+'"]').classList.add('bad')});
+    const msg=bad.every(Boolean)?'再看看图，点一下框里的词就能换。':'快对啦！点一下红框里的词，换一个试试。';
+    notice(msg,'notice'); speak(msg);return;
+  }
+  justFinished=!medals.has(index)&&completed(day())===perDay-1;
+  solved=true;medals.add(index);store();progress();fill();notice('真棒，写对啦！','good');
+  speak('真棒！'+answerText()+(['比喻','拟人'].includes(level().kind)?level().pattern:''));
+  reward();
+}
+function openPanel(title,body){
+  $('#modalTitle').textContent=title;content.innerHTML=body;
+  if(!modal.open) modal.showModal();
+  modal.scrollTop=0;
+}
+function action(label,id,primary=false){
+  return '<button class="'+(primary?'primary':'light')+'" id="'+id+'">'+label+'</button>';
+}
+function nextLabel(){
+  if(completed(day())===perDay && (numberOf(index)===perDay||justFinished))return '看成绩';
+  return '下一题';
+}
+function reward(){
+  openPanel('写对啦！', '<svg class="reward"><use href="#star"/></svg><p class="result">'+answerText()+'</p>'+
+    '<p class="prompt">'+level().pattern+'</p><div class="actions">'+action(icon('pencil')+'自己写','write')+action(nextLabel()+icon('arrow'),'next',true)+'</div>');
+  $('#write').onclick=write;$('#next').onclick=next;
+}
+function summary(){
+  const d=day(), all=medals.size===levels.length;
+  const another=days.map((_,n)=>(d+n+1)%days.length).find(n=>completed(n)<perDay);
+  openPanel(all?'一周通关啦！':'第 '+(d+1)+' 天完成啦！',
+    '<svg class="reward"><use href="#star"/></svg><p class="result">'+(all?'7 天 · 140 颗星星':days[d]+' · 20 颗星星')+'</p>'+
+    '<p class="prompt">'+(all?'你完成了全部 140 道题！':'本周已完成 '+medals.size+' / 140 题。休息一下吧！')+'</p>'+
+    '<div class="actions">'+action('选关','back')+action(all?'我的句子本':'去第 '+(another+1)+' 天','continue',true)+'</div>');
+  $('#back').onclick=()=>map(d);
+  $('#continue').onclick=all?notebook:()=>go(resume(another));
+}
+function go(i){
+  modal.close();loadLevel(i);
+}
+function next(){
+  stopSpeech();
+  if(completed(day())===perDay){
+    if(justFinished||numberOf(index)===perDay)return summary();
+    return go(index+1);
+  }
+  const candidates=range(day());
+  const split=numberOf(index);
+  go([...candidates.slice(split),...candidates.slice(0,split)].find(i=>!medals.has(i)));
+}
+function write(){
+  stopSpeech();
+  openPanel('自己写一句','<p class="result">'+answerText()+'</p><p class="prompt">'+level().idea+'</p>'+
+   '<textarea id="mine" aria-label="写下你自己的句子" placeholder="先说一说，再写下来吧。" maxlength="90"></textarea>'+
+   '<p class="note" id="writingTip">读一读，看看句子通不通顺，记得加标点。</p>'+
+   '<div class="actions">'+action('读给我听','readMine')+action('存入句子本','save',true)+'</div>');
+  const mine=$('#mine');
+  mine.value=writings[index] || level().start;
+  mine.focus();mine.setSelectionRange(mine.value.length,mine.value.length);
+  $('#readMine').onclick=()=>{if(mine.value.trim())speak(mine.value.trim(),true);else mine.focus()};
+  $('#save').onclick=()=>{
+    const text=mine.value.trim();
+    if(!text||text.replace(/[。！？，.!?\s]/g,'')===level().start){
+      $('#writingTip').textContent='再想一想，把句子写完整吧。';mine.focus();return;
+    }
+    writings[index]=text;store();stopSpeech();
+    openPanel('写进句子本啦！','<p class="result" style="overflow-wrap:anywhere"></p><p class="note">'+(local?'已保存在这个浏览器里。':'浏览器没有开启存储，只能在这次游戏中查看。')+'和家人一起读一读吧。</p>'+
+      '<div class="actions">'+action('再改一改','write')+action(nextLabel()+icon('arrow'),'next',true)+'</div>');
+    $('.result').textContent=text;
+    $('#write').onclick=write;$('#next').onclick=next;
+  };
+}
+function notebook(){
+  stopSpeech();
+  const pages=levels.map((q,i)=>writings[i]?'<div class="entry"><button data-note="'+i+'">'+label(i)+icon('sound')+'</button><p></p></div>':'').join('');
+  openPanel('我的句子本', (pages||'<p class="prompt">答对后点“自己写”，把你的第一句话存到这里吧！</p>')+'<div class="actions">'+action('返回选关','back',true)+'</div>');
+  content.querySelectorAll('[data-note]').forEach(button=>{
+    const text=writings[button.dataset.note];
+    button.nextElementSibling.textContent=text;
+    button.onclick=()=>speak(text,true);
+  });
+  $('#back').onclick=()=>map();
+}
+function map(d=day()){
+  stopSpeech();
+  const tabs=days.map((name,j)=>{
+    const n=completed(j);
+    return '<button data-day="'+j+'" aria-pressed="'+(j===d)+'" aria-label="第'+(j+1)+'天，'+name+'，已完成'+n+'题">第'+(j+1)+'天<small>'+(n===perDay?'完成':n+' / 20')+'</small></button>';
+  }).join('');
+  const tiles=range(d).map(i=>'<button data-go="'+i+'" aria-label="'+label(i)+(medals.has(i)?'，已完成':'')+'" class="'+(i===index?'current':'')+'"><div class="'+sheet(i)+'" style="'+art(i)+'"></div><span>'+numberOf(i)+'</span>'+(medals.has(i)?icon('star'):'')+'</button>').join('');
+  const done=completed(d)===perDay;
+  openPanel('一周闯关','<div class="days">'+tabs+'</div><div class="dayTitle"><strong>'+days[d]+'</strong><span>'+icon('star')+'本周 '+medals.size+' / 140</span></div><div class="grid">'+tiles+'</div>'+
+    '<div class="actions">'+action(icon('book')+'句子本','notes')+action(done?'再练一遍':(completed(d)||drafts[resume(d)]?'继续':'开始')+'第 '+numberOf(resume(d))+' 题','resume',true)+'</div>');
+  content.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>map(+b.dataset.day));
+  content.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  $('#notes').onclick=notebook;
+  $('#resume').onclick=()=>go(resume(d));
+}
+$('#choose').onclick=$('#level').onclick=()=>map();
+$('#closeBtn').onclick=()=>{stopSpeech();modal.close()};
+modal.addEventListener('cancel',stopSpeech);
+$('#pinyin').onclick=()=>{pinyin=!pinyin;settings();store()};
+$('#voice').onclick=()=>{sound=!sound;stopSpeech();settings();store();if(sound)speak('声音已打开',true)};
+$('#read').onclick=()=>speak(level().model.replaceAll('|',''),true);
+$('#hear').onclick=()=>speak(picked.includes(null)?(level().clue||level().pattern):answerText(),true);
+$('#choices').onclick=e=>{const b=e.target.closest('[data-id]');if(b) chooseWord(+b.dataset.id)};
+$('#answer').onclick=e=>{const b=e.target.closest('[data-slot]');if(b) editSlot(+b.dataset.slot)};
+$('#again').onclick=()=>loadLevel(index,true);
+$('#help').onclick=hint;
+$('#verify').onclick=verify;
+document.addEventListener('keydown',e=>{
+  if(modal.open || e.altKey || e.ctrlKey || e.metaKey)return;
+  if(/^[1-4]$/.test(e.key))chooseWord(+e.key-1);
+  if(e.key==='Enter' && !e.target.closest('button'))verify();
+});
+loadLevel(index,false,true);
+if(!local)toast("浏览器没有开启存储，这次进度只能暂时保留。");
+</script>
+</body></html>
