@@ -126,12 +126,17 @@ dialog h2{justify-content:center;color:#368753;font-size:28px;margin-bottom:18px
 textarea{display:block;width:100%;resize:vertical;min-height:115px;border:2px solid #d9bc83;border-radius:16px;background:white;padding:14px;margin:15px 0 4px;line-height:1.6;font-size:22px}
 .note{font-size:15px;color:#846243}
 .entry{text-align:left;border-top:2px dashed #e7d9b8;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.entry button{color:#377f58;margin-bottom:4px}
+.entryHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.entryHead button{color:#377f58;min-height:40px;line-height:1.35;text-align:left}
 .bookModes{display:flex;gap:8px;margin-bottom:12px}
 .bookModes button{flex:1;font-size:16px;padding:9px 2px;color:#336690;background:#e3f3ff;border-radius:14px}
 .bookModes [aria-pressed=true]{background:#2b74af;color:white}
 #pages{max-height:44vh;max-height:44svh;overflow:auto;overscroll-behavior:contain}
 #pages .entry button{padding:4px 0;font-size:16px}
+#pages .entry [data-delete]{flex:none;color:#a13e2e;background:#ffeadf;border-radius:20px;padding:5px 11px;font-size:15px}
+#deletePreview{margin:12px 0;max-height:34vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#content #confirmDelete{background:#bd4935;color:white;border-color:#aa3928;box-shadow:0 4px 0 #933424}
+#content #cancelDelete,#content #confirmDelete{min-width:0;width:40%;max-width:150px}
 #pages+.note{margin-top:10px}
 @keyframes pop{0%{transform:scale(.87)}68%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media(max-width:980px){.lesson{gap:5%}.game{width:95vw}.line{min-height:2.1em}.choice{font-size:clamp(23px,3vw,30px)}.status{gap:18px}#track{margin-right:0}}
@@ -521,6 +526,9 @@ label#dictate:focus-visible{outline:3px solid #4592bd}
       <path d="M4 5q5-1 12 2 7-3 12-2v18q-7-1-12 3-5-4-12-3Z" fill="#fff"/>
       <path d="M16 7v18M8 11l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1" stroke-linecap="round"/>
     </g>
+  </symbol>
+  <symbol id="trash" viewBox="0 0 24 24">
+    <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="mic" viewBox="0 0 32 32">
     <rect x="10" y="2" width="12" height="18" rx="6" fill="currentColor"/>
@@ -1420,7 +1428,28 @@ function write(){
     $('#write').onclick=write;$('#next').onclick=solved?next:()=>modal.close();
   };
 }
-function notebook(mapDay){
+// A book can belong to a different mode. Only change its saved sentence,
+// without saving the current question or changing that mode's progress.
+function removeWriting(mode,i,text){
+  if(mode===activeMode&&!local){
+    delete writings[i];
+    return '已从本次练习移除。';
+  }
+  try{
+    const record=readSave(mode);
+    if(record.writings?.[i]!==text){
+      if(mode===activeMode)writings=record.writings||{};
+      return '句子本有变化，已刷新，请重新查看。';
+    }
+    delete record.writings[i];
+    localStorage.setItem(saveKeys[mode],JSON.stringify(record));
+    if(mode===activeMode)writings=record.writings;
+    return '句子已删除。';
+  }catch{
+    return '没能删除，请再试一次。';
+  }
+}
+function notebook(mapDay,selectedMode,scrollTop=0){
   stopSpeech();
   const current=activeMode;
   const books={[current]:writings};
@@ -1439,21 +1468,46 @@ function notebook(mapDay){
     '<p class="note">这里只显示当前浏览器里保存的句子。</p>'+
     '<div class="actions">'+action(fromMap?'返回选关':'返回本题','back',true)+'</div>');
   const buttons=content.querySelectorAll('[data-book]');
-  function showBook(mode){
+  function confirmDelete(mode,i){
+    stopSpeech();
+    const top=$('#pages').scrollTop;
+    const text=books[mode][i];
+    openPanel('删除这句话吗？','<p class="note">'+names[mode]+' · '+label(i,mode)+'</p>'+
+      '<p id="deletePreview" class="prompt"></p><p class="note">只删这一句，星星和闯关进度都保留。</p>'+
+      '<div class="actions">'+action('取消','cancelDelete')+action('确认删除','confirmDelete')+'</div>');
+    $('#deletePreview').textContent=text;
+    $('#cancelDelete').focus({preventScroll:true});
+    $('#cancelDelete').onclick=()=>{
+      notebook(mapDay,mode,top);
+      $('#pages [data-delete="'+i+'"]')?.focus({preventScroll:true});
+    };
+    $('#confirmDelete').onclick=()=>{
+      const message=removeWriting(mode,i,text);
+      notebook(mapDay,mode,top);
+      toast(message);
+    };
+  }
+  function showBook(mode,top=0){
     stopSpeech();
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.book===mode)));
     const pages=$('#pages');
-    pages.innerHTML=entries[mode].map(i=>'<div class="entry"><button data-note="'+i+'">'+(mode==='textbook'?'':'第'+(weekOf(dayOf(i))+1)+'周 · ')+label(i,mode)+icon('sound')+'</button><p></p></div>').join('')||
+    pages.innerHTML=entries[mode].map(i=>'<div class="entry"><div class="entryHead">'+
+      '<button data-note="'+i+'">'+(mode==='textbook'?'':'第'+(weekOf(dayOf(i))+1)+'周 · ')+label(i,mode)+icon('sound')+'</button>'+
+      '<button data-delete="'+i+'" aria-label="删除'+label(i,mode)+'的句子">'+icon('trash')+'删除</button></div><p></p></div>').join('')||
       '<p class="prompt">'+names[mode]+'版还没有句子。点“仿一仿”旁的“自己写”，写好后存入句子本吧！</p>';
-    pages.scrollTop=0;
-    pages.querySelectorAll('[data-note]').forEach(button=>{
-      const text=books[mode][button.dataset.note];
-      button.nextElementSibling.textContent=text;
-      button.onclick=()=>speak(text,true);
+    pages.querySelectorAll('.entry').forEach((row,n)=>{
+      row.querySelector('p').textContent=books[mode][entries[mode][n]];
     });
+    pages.scrollTop=top;
+    pages.onclick=e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      if(button.hasAttribute('data-delete'))confirmDelete(mode,button.dataset.delete);
+      else speak(books[mode][button.dataset.note],true);
+    };
   }
   buttons.forEach(b=>b.onclick=()=>showBook(b.dataset.book));
-  showBook(entries[current].length?current:Object.keys(names).find(m=>entries[m].length)||current);
+  showBook(selectedMode||(entries[current].length?current:Object.keys(names).find(m=>entries[m].length)||current),scrollTop);
   $('#back').onclick=fromMap?()=>map(mapDay):()=>{stopSpeech();modal.close()};
 }
 function chapters(){
